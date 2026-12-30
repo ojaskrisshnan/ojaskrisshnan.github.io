@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ojaskrisshnan Sridharan</title>
-<meta name="claude:search" content="Personal portfolio website of Ojaskrisshnan Sridharan, a computer science student and developer in Chennai. It covers projects, internships, leadership, skills, Tamil kadi jokes, games and a wish list, in brick red and white. Visitors can collect six hexagon tiles hidden on the page and finish an island to win.">
-<meta name="description" content="Computer science student at College of Engineering Guindy, Chennai. Builds AI agents and full-stack apps, and leads the IEEE Computer Society at CEG.">
+<meta name="claude:search" content="Personal portfolio website of Ojaskrisshnan Sridharan, a computer science student and developer in Chennai. Scrolling flies a camera around a live 3D island whose animated scenes show projects, internships, leadership, Tamil kadi jokes, games and a wish list. Visitors collect ten gold coins riding on the scenes and answer a question to win.">
+<meta name="description" content="Computer science student at College of Engineering Guindy, Chennai. Builds AI agents and full-stack apps, with internships at Ramco Systems and Veract.io.">
 <meta property="og:title" content="Ojaskrisshnan Sridharan">
 <meta property="og:description" content="Computer science student in Chennai, building AI agents and full-stack apps.">
 <meta property="og:image" content="https://ojaskrisshnan.github.io/share.jpg">
 <meta property="og:url" content="https://ojaskrisshnan.github.io/">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#a63f3e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l13 7.5v15L16 31 3 23.500V8.500z' fill='%23a63f3e'/%3E%3Cpath d='M16 23s-7-4.200-7-8.700c0-4 5-5 7-1.600 2-3.400 7-2.400 7 1.600 0 4.500-7 8.700-7 8.700z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,176 +19,155 @@
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="i-learn"><path d="M12 6C9 4 5 4 2.500 5v13.500C5 17.500 9 17.500 12 19.500c3-2 7-2 9.500-1V5C19 4 15 4 12 6zM12 6v13.500"/></g>
-<g id="i-build"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13.500 4l-3 16"/></g>
-<g id="i-lead"><path d="M5 22V3M5 4h14l-3.500 4.500L19 13H5"/></g>
-<g id="i-laugh"><circle cx="12" cy="12" r="9.500"/><path d="M7 13.500c1 5 9 5 10 0zM8.500 8.500v1M15.500 8.500v1"/></g>
-<g id="i-play"><rect x="3" y="3" width="18" height="18" rx="3.500"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" stroke-width="3"/></g>
-<g id="i-travel"><circle cx="12" cy="12" r="9.500"/><path d="M16 8l-2.500 5.500L8 16l2.500-5.500z"/></g>
-<g id="i-heart"><path d="M12 20.500S3 15 3 9c0-5.500 7-6.500 9-2 2-4.500 9-3.500 9 2 0 6-9 11.500-9 11.500z"/></g>
-</defs></svg>
-
 <header id="top">
   <nav aria-label="Main">
     <a href="#work">Work</a><a href="#experience">Experience</a><a href="#outside">Outside work</a><a href="#wishes">Wish list</a><a href="#contact">Contact</a>
   </nav>
   <div class="intro">
-    <h1>Ojaskrisshnan Sridharan</h1>
-    <p class="lead">I'm a final-year computer science student at College of Engineering Guindy, Chennai. I build AI agents and full-stack apps, and I lead the IEEE Computer Society on campus.</p>
+    <h1><span>Ojaskrisshnan</span> <span>Sridharan</span></h1>
+    <p class="lead">I'm a final-year computer science student at College of Engineering Guindy, Chennai. I build AI agents and full-stack apps, and I'm just as happy on a stage with a mic.</p>
+    <p class="open">I've wrapped up my term as President of the IEEE Computer Society on campus, and I'm looking to explore more.</p>
     <p class="acts"><a class="btn" href="#work">See my work</a><a class="btn line" href="#contact">Get in touch</a></p>
-    <p class="note">There's a small game here too. Six tiles are hidden down the page. Find them all to finish the island at the end.</p>
   </div>
-  <img src="ojas.webp" width="573" height="738" alt="Ojas in sunglasses and a white shirt, making a heart with his hands in front of a red brick wall">
+  <div class="photo" id="photo" role="img" aria-label="Ojas in sunglasses and a white shirt, making a heart with his hands in front of a red brick wall"><img class="wall" src="wall.webp" alt=""><img class="me" src="me.webp" alt=""></div>
 </header>
 
-<main>
-<section class="about">
-  <div class="wrap">
-    <p class="big">I understand things by connecting them. Give me a new idea and I'll look for what it's like, and that's usually how I end up explaining it too.</p>
-    <div><p>I try to learn something new every day. It doesn't have to be useful, though it often turns out to be later.</p><button class="tile" data-tile="learn"></button></div>
+<main id="main">
+  <div class="stage" id="stage">
+    <canvas id="view" aria-hidden="true"></canvas>
+    <button id="coin" aria-label="Collect the coin"></button>
+    <div class="hud"><strong id="count"></strong><button class="text" id="hint"></button><button class="text" id="hide">Hide game</button></div>
+    <p id="tip">Drag to look around. Tap a scene to poke it.</p>
   </div>
-</section>
 
-<section id="work">
-  <div class="wrap">
-    <h2>Selected work</h2>
-    <article class="feature">
-      <img src="synapse.webp" width="1280" height="800" loading="lazy" alt="Synapse screen design showing a graph of connected study topics, with Photosynthesis selected">
-      <div>
-        <h3>Synapse</h3>
-        <p class="meta">Adaptive learning platform, September 2026</p>
-        <p>Teachers upload class notes and Synapse turns them into tests. It works out what each student knows, maps it as a graph of linked concepts, and chooses the next question from what they haven't mastered.</p>
-        <p>The backend is asynchronous and uses PostgreSQL row locking to stay correct under load. I tested it with Pytest and simulations of hundreds of students.</p>
-        <p class="like">Think of a good tutor who remembers exactly where you got stuck last week.</p>
-        <p class="meta">React, TypeScript, FastAPI, PostgreSQL</p>
-        <a class="btn line" href="https://github.com/ojaskrisshnan/Synapse">Synapse on GitHub</a>
-      </div>
-    </article>
+  <section data-stop="island"><div class="panel">
+    <h2>I understand things by connecting them</h2>
+    <p>Give me a new idea and I'll look for what it's like. That's how I learn, and it's how I explain things to other people.</p>
+    <p>So here's my life as an island. Keep scrolling and I'll take you around it.</p>
+    <p class="note">Ten gold coins are riding around on the scenes. Collect them all to finish the island.</p>
+  </div></section>
 
-    <div class="projects">
-      <article>
-        <h3>Bus Crowd Classification</h3>
-        <p class="meta">Transit decision support, March 2026</p>
-        <p>Reads bus CCTV footage with YOLOv8, counts passengers, rates the crowd as low, medium or high, and suggests a better bus on a live map.</p>
-        <p class="like">Like a friend at the stop texting you whether it's worth running.</p>
-        <p class="meta">Python, Flask, React, YOLOv8</p>
-        <a href="https://github.com/ojaskrisshnan/Crowd-_Classification_System">Bus project on GitHub</a>
-      </article>
-      <article>
-        <h3>Global Tradewise Estimator</h3>
-        <p class="meta">Built for Walmart Sparkathon, June 2025</p>
-        <p>Estimates the cost of shipping goods across borders. It takes voice input and weighs geo-risk, carbon footprint and the best route.</p>
-        <p class="like">Like a taxi meter for cargo, except you see the fare before you get in.</p>
-        <p class="meta">React, Material UI, Node.js, Express.js, MongoDB</p>
-        <a href="https://github.com/ojaskrisshnan/Tradewise_Estimator">Tradewise on GitHub</a>
-      </article>
-      <article>
-        <h3>PMPilot</h3>
-        <p class="meta">Multi-agent project management</p>
-        <p>17 AI agents take a software project from requirements to tests, and pause for a human to approve the big decisions.</p>
-        <p class="like">Like a full project team in which nobody is late to stand-up.</p>
-        <p class="meta">React, TypeScript, FastAPI</p>
-        <a href="https://github.com/ojaskrisshnan/PM_Pilot_Multi_Agent">PMPilot on GitHub</a>
-        <button class="tile" data-tile="build"></button>
-      </article>
-    </div>
+  <section id="work" data-stop="synapse"><div class="panel">
+    <h2>Synapse</h2>
+    <p class="meta">Adaptive learning platform, September 2026</p>
+    <p>Teachers upload class notes and Synapse turns them into tests. It works out what each student knows, maps it as a graph of linked concepts, and picks the next question from what they haven't mastered.</p>
+    <p>The backend is asynchronous and uses PostgreSQL row locking to stay correct under load. I tested it with Pytest and simulations of hundreds of students.</p>
+    <p class="like">Think of a good tutor who remembers exactly where you got stuck last week.</p>
+    <img src="synapse.webp" width="1280" height="800" loading="lazy" alt="Synapse screen design showing a graph of connected study topics">
+    <p class="meta">React, TypeScript, FastAPI, PostgreSQL</p>
+    <a class="btn line" href="https://github.com/ojaskrisshnan/Synapse">Synapse on GitHub</a>
+  </div></section>
 
-    <article class="feature flip">
-      <div>
-        <h3>Zippto Night Owl</h3>
-        <p class="meta">Data case study</p>
-        <p>Do late-night deliveries make money? I cleaned the order data, worked out the cost of each order and measured the effect of free delivery.</p>
-        <p>They don't. Each night order loses ₹21.52, so I recommended ending free night delivery and pausing nights in Gurugram and Hyderabad.</p>
-        <p class="meta">Python, SQL, Streamlit</p>
-        <a class="btn line" href="https://github.com/ojaskrisshnan/zippto-night-owl">Night Owl on GitHub</a>
-      </div>
-      <figure><figcaption>Where the money goes on one night order</figcaption><div id="fall"></div></figure>
-    </article>
-  </div>
-</section>
+  <section data-stop="bus"><div class="panel">
+    <h2>Bus Crowd Classification</h2>
+    <p class="meta">Transit decision support, March 2026</p>
+    <p>Reads bus CCTV footage with YOLOv8, counts the passengers, rates the crowd as low, medium or high, and suggests a better bus on a live map.</p>
+    <p class="like">Like a friend at the stop texting you whether it's worth running.</p>
+    <p class="meta">Python, Flask, React, YOLOv8</p>
+    <a class="btn line" href="https://github.com/ojaskrisshnan/Crowd-_Classification_System">Bus project on GitHub</a>
+  </div></section>
 
-<section class="mist" id="experience">
-  <div class="wrap">
+  <section data-stop="ship"><div class="panel">
+    <h2>Global Tradewise Estimator</h2>
+    <p class="meta">Built for Walmart Sparkathon, June 2025</p>
+    <p>Estimates the cost of shipping goods across borders. It takes voice input and weighs geo-risk, carbon footprint and the best route.</p>
+    <p class="like">Like a taxi meter for cargo, except you see the fare before you get in.</p>
+    <p class="meta">React, Material UI, Node.js, Express.js, MongoDB</p>
+    <a class="btn line" href="https://github.com/ojaskrisshnan/Tradewise_Estimator">Tradewise on GitHub</a>
+  </div></section>
+
+  <section data-stop="agents"><div class="panel">
+    <h2>PMPilot</h2>
+    <p class="meta">Multi-agent project management</p>
+    <p>17 AI agents take a software project from requirements to tests, and pause for a human to approve the big decisions. All 17 are here, passing the work along.</p>
+    <p class="like">Like a full project team in which nobody is late to stand-up.</p>
+    <p class="meta">React, TypeScript, FastAPI</p>
+    <a class="btn line" href="https://github.com/ojaskrisshnan/PM_Pilot_Multi_Agent">PMPilot on GitHub</a>
+  </div></section>
+
+  <section data-stop="night"><div class="panel">
+    <h2>Zippto Night Owl</h2>
+    <p class="meta">Data case study</p>
+    <p>Do late-night deliveries make money? I cleaned the order data and worked out where the money goes on each one.</p>
+    <figure><figcaption>One night order, in rupees</figcaption><div id="fall"></div></figure>
+    <p>They don't. I recommended ending free night delivery and pausing nights in Gurugram and Hyderabad.</p>
+    <p class="meta">Python, SQL, Streamlit</p>
+    <a class="btn line" href="https://github.com/ojaskrisshnan/zippto-night-owl">Night Owl on GitHub</a>
+  </div></section>
+
+  <section id="experience" data-stop="office"><div class="panel">
     <h2>Experience</h2>
-    <ul class="rows">
-      <li><p class="meta">June to July 2026</p><div><h3>Project Intern, Ramco Systems</h3><p>Built AI agents that turn UIDL specifications into React applications, mapping components, layouts and events to the Nebula component library. I also built testing agents and tuned the prompts to make the generated UI more accurate.</p></div></li>
-      <li><p class="meta">June to July 2025</p><div><h3>Software Development Intern, Veract.io</h3><p>Developed a full-stack project management application with MongoDB, Express.js, React and Node.js.</p></div></li>
-      <li><p class="meta">January 2026 to now</p><div><h3>President, IEEE Computer Society, CEG</h3><p>I lead technical initiatives and student engagement, coordinate the teams that run our events, and represent the chapter on campus.</p></div><button class="tile" data-tile="lead"></button></li>
-      <li><p class="meta">June 2025 to June 2026</p><div><h3>Vice President, Literary Club of Anna University</h3><p>Reworked the club's activities to involve more members, and organised large literary events, competitions and workshops.</p></div></li>
-    </ul>
-    <div class="facts">
-      <div><h3>Education</h3><p><strong>College of Engineering Guindy, Anna University</strong><br>B.E. Computer Science and Engineering, 2023 to 2027. CGPA 8.00.</p><p><strong>Padma Seshadri Bala Bhavan</strong><br>Senior Secondary School, Chennai, 2008 to 2023.</p></div>
-      <div><h3>Recognition</h3><p><strong>Walmart Sparkathon</strong><br>Selected</p><p><strong>Agentation, CEG Alumni and DCSE</strong><br>Finalist</p><p><strong>Startify Startup Innovation Program</strong><br>Pre-finalist</p></div>
-      <div><h3>Skills</h3><dl>
-        <dt>Programming</dt><dd>C++, Python, Java, SQL</dd>
-        <dt>Web</dt><dd>React, Node.js, Express.js, FastAPI, HTML, CSS</dd>
-        <dt>Data</dt><dd>MongoDB, MySQL</dd>
-        <dt>AI</dt><dd>Machine learning, computer vision, YOLOv8, agentic AI, prompt engineering</dd>
-        <dt>Tools</dt><dd>Git, GitHub Copilot, Antigravity, Google AI Studio</dd>
-        <dt>Languages</dt><dd>Tamil, English</dd></dl></div>
-    </div>
-  </div>
-</section>
+    <h3>Project Intern, Ramco Systems</h3>
+    <p class="meta">June to July 2026</p>
+    <p>Built AI agents that turn UIDL specifications into React applications, mapping components, layouts and events to the Nebula component library. I also built testing agents and tuned the prompts to make the generated UI more accurate.</p>
+    <h3>Software Development Intern, Veract.io</h3>
+    <p class="meta">June to July 2025</p>
+    <p>Developed a full-stack project management application with MongoDB, Express.js, React and Node.js.</p>
+  </div></section>
 
-<section class="deep" id="outside">
-  <div class="wrap">
+  <section data-stop="stage"><div class="panel">
+    <h2>Give me a mic and a crowd</h2>
+    <p>I love public speaking, whether it's a full hall or one person with an interesting opinion.</p>
+    <h3>Former President, IEEE Computer Society, CEG</h3>
+    <p class="meta">2026</p>
+    <p>Led technical initiatives and student engagement, coordinated the teams that ran our events, and represented the chapter on campus.</p>
+    <h3>Former Vice President, Literary Club of Anna University</h3>
+    <p class="meta">June 2025 to June 2026</p>
+    <p>Reworked the club's activities to involve more members, and organised large literary events, competitions and workshops.</p>
+  </div></section>
+
+  <section data-stop="campus"><div class="panel">
+    <h2>Campus and skills</h2>
+    <p><strong>College of Engineering Guindy, Anna University</strong><br>B.E. Computer Science and Engineering, 2023 to 2027. CGPA 8.00.</p>
+    <p><strong>Padma Seshadri Bala Bhavan</strong><br>Senior Secondary School, Chennai, 2008 to 2023.</p>
+    <dl>
+      <dt>Programming</dt><dd>C++, Python, Java, SQL</dd>
+      <dt>Web</dt><dd>React, Node.js, Express.js, FastAPI, HTML, CSS</dd>
+      <dt>Data</dt><dd>MongoDB, MySQL</dd>
+      <dt>AI</dt><dd>Machine learning, computer vision, YOLOv8, agentic AI, prompt engineering</dd>
+      <dt>Tools</dt><dd>Git, GitHub Copilot, Antigravity, Google AI Studio</dd>
+      <dt>Recognition</dt><dd>Selected for Walmart Sparkathon, finalist at Agentation, pre-finalist at Startify</dd>
+    </dl>
+  </div></section>
+
+  <section id="outside" data-stop="dance"><div class="panel">
     <h2>Outside work</h2>
-    <div class="life">
-      <div class="kadi">
-        <h3>Kadi jokes</h3>
-        <p>Tamil's answer to the dad joke. I make the best ones, and by best I mean worst.</p>
-        <blockquote><p class="say" id="setup"></p><div id="answer" aria-live="polite"></div></blockquote>
-        <p class="acts"><button class="btn" id="reveal">Show my reply</button><button class="btn line" id="next">Next joke</button></p>
-        <button class="tile" data-tile="laugh"></button>
-      </div>
-      <div class="hobbies">
-        <div><h3>Finding things out</h3><p>Films, news, real life: if there's something to figure out, I'm in. I once caught someone I know quietly stealing, just by paying attention.</p></div>
-        <div><h3>Games</h3><p>I love Roblox. On a table, it's board games, and especially Catan. Yes, I'll trade you a sheep.</p><button class="tile" data-tile="play"></button></div>
-        <div><h3>Photography and video editing</h3><p>I like catching a moment, then finding the cut that makes it work.</p></div>
-        <div><h3>Music, and a bit of dancing</h3><p>The music is good. I'm probably the worst dancer you'll meet.</p></div>
-      </div>
+    <div class="kadi">
+      <h3>Kadi jokes, Tamil's answer to the dad joke</h3>
+      <p class="say" id="setup"></p><div id="answer" aria-live="polite"></div>
+      <p class="acts"><button class="btn" id="reveal">Show my reply</button><button class="btn line" id="next">Next joke</button></p>
     </div>
-  </div>
-</section>
+    <h3>Games</h3><p>I love Roblox. On a table, it's board games, and especially Catan.</p>
+    <h3>Finding things out</h3><p>Films, news, real life: if there's something to figure out, I'm in. I once caught someone I know quietly stealing, just by paying attention.</p>
+    <h3>Music, photos and video</h3><p>I like shooting, editing and having music on. I'm also probably the worst dancer you'll meet, as you can see.</p>
+  </div></section>
 
-<section id="wishes">
-  <div class="wrap wish">
-    <div><h2>What I want most is to be happy in life</h2><p class="lead">The rest of the list is how I plan to get there.</p></div>
-    <ul>
-      <li><h3>Travel across the world</h3><p>And try every good variety of food on the way.</p><button class="tile" data-tile="travel"></button></li>
+  <section id="wishes" data-stop="travel"><div class="panel">
+    <h2>What I want most is to be happy in life</h2>
+    <p>The rest of the list is how I plan to get there.</p>
+    <ul class="list">
+      <li><h3>Travel across the world</h3><p>And try every good variety of food on the way.</p></li>
       <li><h3>Build a big circle</h3><p>Friends, family and a lot of groups in between.</p></li>
       <li><h3>Live well</h3><p>And start a collection, either cars or watches.</p></li>
       <li><h3>Help a lot of people</h3><p>Maybe through an NGO of my own one day.</p></li>
     </ul>
-  </div>
-</section>
+  </div></section>
 
-<section class="brick" id="island">
-  <div class="wrap isle">
-    <div id="hexes"></div>
-    <div id="panel" tabindex="-1" aria-live="polite"></div>
-  </div>
-</section>
+  <section class="finale" id="finale" data-stop="finale"><div class="panel" id="panel" tabindex="-1" aria-live="polite"></div></section>
 </main>
 
 <footer id="contact">
   <div class="wrap">
-    <div><h2>Get in touch</h2><p>For internships, projects, or a game of Catan.</p></div>
+    <div><h2>What should I explore next?</h2><p>I'm open to roles, projects, stages that need a speaker, or a game of Catan.</p></div>
     <ul>
       <li><a href="mailto:ojaskrisshnan@gmail.com">ojaskrisshnan@gmail.com</a><button class="btn line small" id="copymail">Copy email</button></li>
       <li><a href="https://www.linkedin.com/in/ojaskrisshnan-sridharan-996801240/">LinkedIn</a></li>
       <li><a href="https://github.com/ojaskrisshnan">GitHub</a></li>
-      <li><button class="text" id="show" hidden>Show the tile game</button></li>
+      <li><button class="text" id="show" hidden>Show the coin game</button></li>
     </ul>
   </div>
 </footer>
-
-<aside id="tracker" aria-label="Tile game">
-  <div id="mini" aria-hidden="true"></div><span id="count"></span>
-  <button class="text" id="hint"></button><button class="text" id="hide">Hide</button>
-</aside>
 <div id="toast" role="status"></div>
-<script src="script.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>
