@@ -13,7 +13,7 @@ const coins = { // scene: [what you find, where to look]
   bus:['You caught the bus.', 'It\'s riding on the roof of the bus.'],
   ship:['Safe in port.', 'Look on top of the ship\'s containers.'],
   agents:['Agent 17 was holding it.', 'It\'s above the control tower in the middle of the agents.'],
-  night:['The owl didn\'t want it anyway.', 'The owl is guarding it.'],
+  katha:['Kutti kept it safe for you.', 'Kutti the elephant is balancing it.'],
   office:['Found on the top floor.', 'Go up to the tallest roof.'],
   stage:['The crowd goes wild.', 'Right above the person with the mic.'],
   campus:['Just in time for class.', 'At the top of the clock tower.'],
@@ -26,15 +26,10 @@ const answers = [
   ['To win at Catan', 'Very close, honestly. Try again.'],
   ['To dance better', 'That one\'s beyond hope. Try again.']
 ];
-const costs = [['22% of sale',104.5,'in'],['Delivery fee',11.6,'in'],['Discounts',-2.4],['Rider',-58],['Packaging',-7],['Night store',-70.2],['Result',-21.5,'net']];
 const ids = Object.keys(coins);
 
 /* ---------- page ---------- */
-$('#fall').innerHTML = costs.map(([n,v,c = ''], i) => `<div class="bar ${c}" style="--n:${i}"><span>${n}</span><i style="width:${Math.abs(v) / 104.5 * 100}%"></i><b>${v < 0 ? '−' : '+'}₹${Math.abs(v)}</b></div>`).join('');
 if (!calm) {
-  $('#fall').classList.add('wait');
-  const barWatch = new IntersectionObserver(e => { if (e[0].isIntersecting) { $('#fall').classList.remove('wait'); barWatch.disconnect(); } }, {threshold:.4});
-  barWatch.observe($('#fall'));
   const ph = $('#photo');
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && scrollY < innerHeight) ph.style.setProperty('--px', (e.clientX / innerWidth * 2 - 1).toFixed(3)); }, {passive:true});
   addEventListener('scroll', () => { if (scrollY < innerHeight * 1.2) ph.style.setProperty('--sy', (scrollY / innerHeight).toFixed(3)); }, {passive:true});
@@ -60,7 +55,7 @@ $('#copymail').onclick = async e => {
 /* ---------- game ---------- */
 const KEY = 'ojas-coins-v1';
 let state = {found:[], won:false, hide:false};
-try { Object.assign(state, JSON.parse(localStorage.getItem(KEY))); } catch {}
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY))); state.found = [...new Set(state.found.map(i => i === 'night' ? 'katha' : i))].filter(i => ids.includes(i)); } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 const has = id => state.found.includes(id), all = () => ids.every(has);
 const visit = id => { const s = $(`[data-stop=${id}]`), r = s.getBoundingClientRect(), top = r.top + scrollY + (id === 'finale' ? r.height - innerHeight : Math.min(0, 0)); scrollTo({top, behavior: calm ? 'auto' : 'smooth'}); };
@@ -102,7 +97,7 @@ draw();
 
 /* ---------- 3D island ---------- */
 try {
-  const {build} = await import('./island.js?v=3');
+  const {build} = await import('./island.js?v=4');
   world = await build({canvas:$('#view'), stage:$('#stage'), coin:$('#coin'), tip:$('#tip'), stops:$$('[data-stop]'), calm, state:() => state, has, collect});
 } catch (err) {
   console.warn('3D island unavailable, showing the plain page.', err);

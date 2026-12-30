@@ -42,7 +42,7 @@ const person = (p, x, y, z, shirt = '#ffffff', me = false) => {
 const R = 2, world = group(scene), tiles = {};
 const layout = { // axial q, r, top colour, side colour
   heart:[0,0,'#e9b7ae','#a63f3e'], synapse:[1,-1,'#5a2224','#3a1416'], bus:[1,0,'#e9d6c6','#b98f7c'], ship:[0,1,'#5f93b3','#d9c3a5'],
-  agents:[-1,1,'#efe5e1','#a99693'], night:[-1,0,'#2c2540','#181325'], office:[0,-1,'#dccbc3','#8a7772'],
+  agents:[-1,1,'#efe5e1','#a99693'], katha:[-1,0,'#8a9c54','#6b4632'], office:[0,-1,'#dccbc3','#8a7772'],
   stage:[2,-1,'#7c2f30','#3a1416'], campus:[1,1,'#8fae78','#8a5a3f'], dance:[-1,-1,'#a63f3e','#6d2425'], travel:[-2,1,'#d9c08f','#a2794e'] };
 const tileGeo = hexGeo(R * .985, 1.1, .07);
 for (const [id, [q, r, top, side]] of Object.entries(layout)) {
@@ -100,15 +100,33 @@ make('agents', s => { // 17 robots around a control tower
   return {seat:[top, 0, .75, 0], tick:(t, dt, p) => { top.rotation.y = t * .5; bots.forEach((b, i) => b.position.y = abs(sin(t * 2.4 + i * .8)) * (.05 + p * .4)); packs.forEach((k, i) => { const v = t * .8 + i * .43, n = floor(v), f = v - n, a = at((n * 5 + i * 3) % 17), b = at(((n + 1) * 5 + i * 3) % 17); k.position.set(a[0] + (b[0] - a[0]) * f, .7 + sin(f * PI) * .7, a[1] + (b[1] - a[1]) * f); k.rotation.set(v * 3, v * 2, 0); }); }};
 });
 
-make('night', s => {
-  const shop = group(s, -.55, 0, -.75, .25); box(shop, 1.3, .8, .7, '#a63f3e', 0, .4, 0); box(shop, 1.1, .4, .02, '#ffd98a', 0, .36, .36, 1.1); box(shop, .03, .42, .04, '#3a1416', -.15, .36, .37); box(shop, .03, .42, .04, '#3a1416', .22, .36, .37); box(shop, 1.4, .06, .8, '#efe5e1', 0, .83, 0);
-  for (let i = 0; i < 7; i++) box(shop, .19, .04, .32, i % 2 ? '#ffffff' : '#c8403d', -.57 + i * .19, .68, .48).rotation.x = .45;
-  const lamp = group(s, 1.05, 0, -.5); cyl(lamp, .025, .04, 1.3, '#0f0c17', 0, .65, 0, 8); box(lamp, .5, .04, .05, '#0f0c17', -.2, 1.3, 0); ball(lamp, .08, '#ffd98a', -.4, 1.24, 0, 1.6); const pl = new T.PointLight('#ffc766', 5, 4); pl.position.set(-.4, 1.1, .1); lamp.add(pl);
-  const owl = group(lamp, 0, 1.32, 0); ball(owl, .15, '#8a5a3f', 0, .16, 0).scale.y = 1.2; ball(owl, .12, '#a97450', 0, .36, 0); for (const x of [-.05, .05]) { ball(owl, .045, '#ffffff', x, .38, .09); ball(owl, .022, '#1d1718', x, .38, .13); cyl(owl, 0, .04, .1, '#8a5a3f', x * 1.5, .48, 0, 6); } cyl(owl, 0, .02, .05, '#f2b632', 0, .34, .13, 5).rotation.x = PI / 2;
-  const path = put(s, new T.TorusGeometry(1.15, .2, 2, 50), '#453c5c', 0, .01, 0); path.rotation.x = PI / 2; path.scale.z = .04; path.castShadow = false;
-  const spin = group(s), b = group(spin, 1.15, .04, 0); for (const z of [-.22, .24]) { const w = cyl(b, .1, .1, .05, '#0f0c17', 0, .1, z, 14); w.rotation.z = PI / 2; } box(b, .12, .08, .46, '#f2b632', 0, .16, 0); box(b, .1, .3, .05, '#f2b632', 0, .3, .24).rotation.x = -.25; box(b, .24, .24, .24, '#c8403d', 0, .38, -.24); cyl(b, .07, .09, .26, '#ffffff', 0, .38, .02, 10); ball(b, .085, '#c8403d', 0, .59, .02); ball(b, .035, '#ffe9b0', 0, .38, .3, 1.8);
-  const moon = ball(s, .3, '#fff1cf', 0, 2.4, 0, 1); const stars = []; for (let i = 0; i < 22; i++) stars.push(ball(s, .022, '#ffffff', (rnd() - .5) * 3.6, 1.7 + rnd() * 1.6, (rnd() - .8) * 2, 1));
-  return {seat:[owl, 0, .85, 0], tick:t => { spin.rotation.y = -t * .7; b.rotation.y = PI; b.rotation.z = -.08; owl.children[1].rotation.y = sin(t); owl.rotation.y = sin(t * .8) * .8; moon.position.set(-.9 + sin(t * .15) * .3, 2.45, -1); stars.forEach((x, i) => x.scale.setScalar(.6 + abs(sin(t * 1.3 + i)))); }};
+make('katha', s => { // Kutti the temple elephant, by a Chola temple on the Kaveri
+  const stone = ['#c48a5a', '#b67a4d'], temple = group(s, .5, 0, -.62, -.12); box(temple, 1.25, .16, 1.25, '#8a5a3f', 0, .08, 0); box(temple, 1.02, .5, 1.02, stone[0], 0, .41, 0);
+  box(temple, .26, .36, .04, '#3a1416', 0, .36, .51); box(temple, .18, .28, .04, '#ffd98a', 0, .32, .52, 1); for (const x of [-.36, .36]) box(temple, .1, .42, .06, '#e0ad7a', x, .4, .52);
+  let y = .66; for (let i = 0; i < 8; i++) { const w = .98 - i * .092; box(temple, w, .17, w, stone[i % 2], 0, y + .085, 0); box(temple, w + .05, .035, w + .05, '#e0ad7a', 0, y + .17, 0); for (const k of [-1, 0, 1]) box(temple, w * .16, .09, .03, '#8a5a3f', k * w * .31, y + .08, w / 2 + .005); y += .185; }
+  const dome = ball(temple, .2, '#e0ad7a', 0, y + .08, 0); dome.scale.y = .85; cyl(temple, 0, .05, .24, '#f2b632', 0, y + .34, 0, 10, .5);
+  const river = put(s, new T.TorusGeometry(1.42, .17, 2, 60), '#4f86a6', 0, .012, 0); river.rotation.x = PI / 2; river.scale.z = .05; river.castShadow = false;
+  const lamps = [...Array(9)].map(() => { const d = group(s); cyl(d, .07, .035, .045, '#9c4f33', 0, .05, 0, 10); const f = ball(d, .03, '#ffc14d', 0, .11, 0, 2); f.scale.y = 1.7; f.castShadow = false; d.f = f; return d; });
+  for (const [x, z] of [[-1.0,-.75],[-.82,-.95],[-.62,-.72],[-.95,-.45],[-.45,-1.0],[1.12,.3],[.95,.52],[1.08,.02]]) for (let i = 0; i < 4; i++) { const q = cyl(s, 0, .028, .24, i % 2 ? '#b9b04a' : '#6f8a3c', x + cos(i * 1.6) * .06, .12, z + sin(i * 1.6) * .06, 5); q.rotation.z = cos(i * 1.6) * -.25; }
+  const lt = new T.PointLight('#ffb84d', 4, 4.5); lt.position.set(-.1, .7, 1.35); s.add(lt);
+  const skin = '#8f94a6', pink = '#dd9d98', red = '#c22a40', gold = '#f2b632', k = group(s, -.42, .02, .42, .12); k.scale.setScalar(1.12);
+  ball(k, .37, skin, 0, .42, -.05).scale.set(1, 1.12, .95);
+  for (const x of [-1, 1]) { cyl(k, .1, .125, .46, skin, x * .17, .23, .24, 14); for (const n of [-.055, 0, .055]) ball(k, .026, '#f0e4d6', x * .17 + n, .035, .355); const f = ball(k, .15, skin, x * .4, .15, .2); f.scale.set(1, 1, .8); for (const n of [-.06, 0, .06]) ball(k, .024, '#f0e4d6', x * .4 + n, .23, .3); }
+  const collar = put(k, new T.TorusGeometry(.265, .035, 8, 28), red, 0, .74, .02); collar.rotation.x = PI / 2 - .12; const bells = []; for (let i = 0; i < 7; i++) { const a = (i - 3) * .36; bells.push(cyl(k, .014, .035, .06, gold, sin(a) * .275, .675, .02 + cos(a) * .28, 8, .3)); }
+  const head = group(k, 0, 1.0, .06); ball(head, .33, skin, 0, 0, 0).scale.set(1.02, .95, .92); for (const x of [-1, 1]) { ball(head, .2, skin, x * .125, .19, -.01);
+    const eye = group(head, x * .165, .04, .262); ball(eye, .068, '#ffffff', 0, 0, 0).scale.z = .6; ball(eye, .05, '#7a4312', 0, 0, .025).scale.z = .6; ball(eye, .034, '#1a1416', 0, 0, .044).scale.z = .6; ball(eye, .012, '#ffffff', .014, .016, .066, .8); ball(head, .055, pink, x * .22, -.1, .235).scale.z = .35; }
+  const ears = [-1, 1].map(x => { const e = group(head, x * .28, .06, -.04); const o = ball(e, .27, skin, x * .19, -.02, 0); o.scale.set(.85, 1.08, .2); const n = ball(e, .21, pink, x * .19, -.03, .035); n.scale.set(.82, 1.05, .16); return e; });
+  const tri = w => { const q = new T.Shape(); q.moveTo(-w, .2); q.quadraticCurveTo(0, .3, w, .2); q.lineTo(0, -w * 1.15); q.closePath(); return new T.ExtrudeGeometry(q, {depth:.02, bevelEnabled:false}); };
+  const cloth = group(head, 0, .17, .235); cloth.rotation.x = -.38; put(cloth, tri(.2), gold, 0, 0, 0); put(cloth, tri(.165), '#0b7a78', 0, .008, .008); put(cloth, tri(.14), red, 0, .015, .016); ball(cloth, .02, red, 0, -.2, .03);
+  for (const [x, yy, c] of [[0,-.075,'#c8403d'],[-.035,-.1,'#ffffff'],[.035,-.1,'#ffffff'],[0,-.125,gold]]) ball(head, .013, c, x, yy + .06, .318);
+  const trunk = [...Array(13)].map((_, i) => ball(head, .105 - i * .0045, i > 10 ? pink : skin, 0, 0, 0));
+  const reel = group(s, .5, 1.62, -.62), frames = ['#a63f3e', '#0b7a78', '#f2b632', '#e2827a', '#5f93b3', '#8fae78'].map((c, i) => { const f = group(reel); box(f, .46, .34, .03, '#1d1718', 0, 0, 0); box(f, .36, .22, .034, c, 0, 0, 0, .35); for (let n = 0; n < 5; n++) for (const v of [-1, 1]) box(f, .04, .025, .036, '#efe5e1', -.17 + n * .085, v * .14, 0); return f; });
+  return {seat:[head, 0, .74, 0], tick:(t, dt, p) => {
+    lamps.forEach((d, i) => { const a = i / 9 * TAU + t * .14; d.position.set(cos(a) * 1.42, .01 + sin(t * 2 + i) * .008, sin(a) * 1.42); d.f.scale.set(1, 1.6 + sin(t * 11 + i * 3) * .3, 1); });
+    head.rotation.set(sin(t * .9) * .04, sin(t * .55) * .22, sin(t * .7) * .05); ears.forEach((e, i) => e.rotation.y = (i ? -1 : 1) * (.25 + sin(t * 2.2) * .22 + p * sin(t * 9) * .4));
+    let x = 0, yy = -.07, z = .3, a = -1.05; const up = max(p, max(0, sin(t * .5)) * .55); trunk.forEach((b, i) => { b.position.set(x, yy, z); const q = i / 12; a += .06 + q * (.16 + up * .3); x += .056 * q * (.9 + sin(t * 1.3) * .35); yy += sin(a) * .062; z += cos(a) * .055 + .004; });
+    bells.forEach((b, i) => b.rotation.z = sin(t * 5 + i) * (.12 + p * .5)); k.rotation.z = sin(t * 1.1) * .018;
+    frames.forEach((f, i) => { const a = i / 6 * TAU + t * .22; f.position.set(sin(a) * .98, sin(t + i) * .05, cos(a) * .98); f.rotation.y = a; const on = floor(t / 2.2) % 6 === i; f.scale.setScalar(f.scale.x + ((on ? 1.28 : .92) - f.scale.x) * min(1, dt * 6)); }); }};
 });
 
 make('office', s => {
@@ -214,7 +232,7 @@ const foam = Object.values(tiles).map(t => { const s = hexShape(R * 1.09); s.hol
 /* drifting petals by day, fireflies by night */
 const N = 90, motes = new T.InstancedMesh(new T.OctahedronGeometry(.045), new T.MeshStandardMaterial({color:'#ffffff', emissive:'#ffffff', emissiveIntensity:.5}), N), mSeed = [...Array(N)].map(() => [rnd() * 14 - 7, rnd() * 7, rnd() * 14 - 7, rnd() * 9]), dummy = new T.Object3D(); motes.frustumCulled = false; scene.add(motes);
 const air = { // sea, high sky, sun, petals
-  island:['#7fb3c7', '#8fc3dc', '#fff3da', '#ffffff'], synapse:['#40191e', '#100406', '#ff8a6b', '#f2b632'], bus:['#cf948a', '#f29f86', '#fff0cf', '#ffffff'], ship:['#6aa2bf', '#6db0d6', '#fff6dc', '#ffffff'], agents:['#bf9c9a', '#b79ec6', '#fff0dc', '#a63f3e'], night:['#1c1a33', '#05040d', '#15111f', '#ffd98a'],
+  island:['#7fb3c7', '#8fc3dc', '#fff3da', '#ffffff'], synapse:['#40191e', '#100406', '#ff8a6b', '#f2b632'], bus:['#cf948a', '#f29f86', '#fff0cf', '#ffffff'], ship:['#6aa2bf', '#6db0d6', '#fff6dc', '#ffffff'], agents:['#bf9c9a', '#b79ec6', '#fff0dc', '#a63f3e'], katha:['#4a3a5e', '#241a40', '#ffb469', '#ffd98a'],
   office:['#bb8a80', '#e8977d', '#fff0cf', '#ffffff'], stage:['#40191e', '#100406', '#ff8a6b', '#e2827a'], campus:['#86b8b4', '#7fbcd8', '#fff6dc', '#f0b9b1'], dance:['#b4504a', '#7c2430', '#ffd08a', '#f2b632'], travel:['#4f9cc2', '#5aa9da', '#fff6dc', '#ffffff'], finale:['#7fb3c7', '#f0a08a', '#fff0cf', '#f0b9b1'] };
 for (const k in air) air[k] = air[k].map(c => new T.Color(c));
 const backdrop = (A, B, f, az, light, wideShot, dt) => {
@@ -239,7 +257,7 @@ const burst = (at, n, geo = bitGeo, m = gold, size = 1) => { for (let i = 0; i <
 
 /* camera stops: [tile, angle, height angle, distance, background, light] */
 const view = { island:[null, .5, .46, 24.5, '#f1e4e0', 1], synapse:['synapse', .35, .2, 9.4, '#2a1013', .5], bus:['bus', .5, .33, 8.6, '#f0d3cb', 1], ship:['ship', -.5, .27, 8.6, '#c9dde8', 1], agents:['agents', .3, .36, 8.4, '#eadbd6', 1],
-  night:['night', .25, .2, 8.8, '#15111f', .3], office:['office', .55, .2, 9.2, '#e3cfc8', 1], stage:['stage', .15, .23, 8.6, '#2a1013', .55], campus:['campus', -.3, .21, 9.4, '#dce6e3', 1], dance:['dance', .2, .2, 8.6, '#d98a80', 1], travel:['travel', .45, .22, 9.6, '#bcd8e8', 1], finale:[null, .35, .44, 25, '#f3ddd5', 1] };
+  katha:['katha', .22, .2, 8.6, '#a85f5c', .7], office:['office', .55, .2, 9.2, '#e3cfc8', 1], stage:['stage', .15, .23, 8.6, '#2a1013', .55], campus:['campus', -.3, .21, 9.4, '#dce6e3', 1], dance:['dance', .2, .2, 8.6, '#d98a80', 1], travel:['travel', .45, .22, 9.6, '#bcd8e8', 1], finale:[null, .35, .44, 25, '#f3ddd5', 1] };
 const plan = stops.map(s => ({el:s, id:s.dataset.stop, v:view[s.dataset.stop], c:new T.Color(view[s.dataset.stop][4])}));
 let W = 1, H = 1, wide = true, slow = 0, seenFrames = 0, quality = 1;
 const size = () => { W = stage.clientWidth; H = stage.clientHeight; wide = innerWidth > 820; renderer.setPixelRatio(max(.75, min(devicePixelRatio, wide ? 1.75 : 1.5) * quality)); renderer.setSize(W, H, false); };
