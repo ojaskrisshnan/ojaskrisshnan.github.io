@@ -4,12 +4,11 @@ const T = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 const {PI, sin, cos, min, max, abs, floor} = Math, TAU = PI * 2;
 const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance'});
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
-const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .5, 120);
-scene.background = new T.Color('#f1e4e0'); scene.fog = new T.Fog('#f1e4e0', 14, 40);
+const scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, .5, 220);
+scene.fog = new T.Fog('#f1e4e0', 14, 40);
 const sky = new T.HemisphereLight('#ffffff', '#d9b4aa', 1.55); scene.add(sky);
 const sun = new T.DirectionalLight('#fff3e2', 2.6); sun.castShadow = true; sun.shadow.mapSize.setScalar(innerWidth > 820 ? 2048 : 1024); sun.shadow.radius = 5; sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
 scene.add(sun, sun.target);
-const floorMesh = new T.Mesh(new T.PlaneGeometry(200, 200), new T.ShadowMaterial({opacity:.16})); floorMesh.rotation.x = -PI / 2; floorMesh.position.y = -2.2; floorMesh.receiveShadow = true; scene.add(floorMesh);
 
 /* small modelling kit */
 const mats = {};
@@ -176,19 +175,74 @@ const buds = []; for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 1.05 + rn
 let bloom = state().won ? 1 : 0;
 tiles.heart.tick = (t, dt, p) => { bloom += ((state().won ? 1 : 0) - bloom) * min(1, dt * 1.6); heart.visible = bloom > .01; heart.scale.setScalar(max(.001, bloom * (.9 + sin(t * 3.2) ** 8 * .09))); heart.position.y = .5 + bloom * 1.2 + sin(t) * .06; heart.rotation.y = t * .6 + (1 - bloom) * 9; socket.visible = bloom < .7; buds.forEach((b, i) => b.scale.setScalar(max(.001, min(1, bloom * 3 - i * .07)))); };
 
+/* ---------- the world behind the island ---------- */
+const tmp = new T.Vector3();
+const sway = {value:0}, seaMat = new T.MeshStandardMaterial({color:'#7fb3c7', roughness:.55, flatShading:true});
+seaMat.onBeforeCompile = s => { s.uniforms.uT = sway; s.vertexShader = 'uniform float uT;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vec2 w = (modelMatrix * vec4(position, 1.)).xz; transformed.z += sin(w.x * .55 + uT * .9) * .045 + sin(w.y * .8 - uT * .7) * .035 + sin((w.x + w.y) * 1.3 + uT * 1.3) * .02;'); };
+const sea = new T.Mesh(new T.PlaneGeometry(150, 150, 110, 110), seaMat); sea.rotation.x = -PI / 2; sea.receiveShadow = true; scene.add(sea);
+const dome = new T.Mesh(new T.SphereGeometry(100, 24, 16), new T.ShaderMaterial({side:T.BackSide, depthWrite:false, fog:false, uniforms:{lo:{value:new T.Color()}, hi:{value:new T.Color()}, sunC:{value:new T.Color()}, dir:{value:new T.Vector3()}},
+  vertexShader:'varying vec3 v; void main(){ v = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+  fragmentShader:'varying vec3 v; uniform vec3 lo, hi, sunC, dir; void main(){ vec3 n = normalize(v); float h = smoothstep(0., .34, n.y); float d = distance(n, dir); vec3 c = mix(lo, hi, h); c = mix(c, sunC, smoothstep(.047, .044, d) * .95 + smoothstep(.26, .03, d) * .28); gl_FragColor = vec4(c, 1.);\n#include <colorspace_fragment>\n}'}));
+dome.renderOrder = -1; scene.add(dome);
+const starGeo = new T.BufferGeometry(), sp = []; for (let i = 0; i < 420; i++) { const a = rnd() * TAU, y = rnd() * .75; sp.push(cos(a) * 90 * Math.sqrt(1 - y * y), y * 90, sin(a) * 90 * Math.sqrt(1 - y * y)); }
+starGeo.setAttribute('position', new T.Float32BufferAttribute(sp, 3)); const starMat = new T.PointsMaterial({color:'#fff3da', size:2.2, sizeAttenuation:false, transparent:true, fog:false, depthWrite:false}); const starField = new T.Points(starGeo, starMat); scene.add(starField);
+const comet = new T.Mesh(new T.ConeGeometry(.14, 7, 6).rotateZ(PI / 2), new T.MeshBasicMaterial({color:'#fff3da', transparent:true, fog:false})); 
+
+const far = group(scene), movers = [], quiet = o => o.traverse(m => { m.castShadow = m.receiveShadow = false; });
+far.add(comet);
+const spotAt = (deg, r) => [sin(deg / 57.3) * r, -cos(deg / 57.3) * r];
+const isle = (deg, r, s, kind) => { const [x, z] = spotAt(deg, r), g = group(far, x, 0, z, deg); g.scale.setScalar(s); cyl(g, 2.3, 2.7, .5, '#d9c08f', 0, 0, 0, 9); cyl(g, 1.9, 2.2, .3, '#7d9f68', 0, .35, 0, 9);
+  if (kind === 0) { cyl(g, 0, 1.5, 3, '#8a6a5c', -.3, 1.8, 0, 7); cyl(g, 0, .55, 1.1, '#ffffff', -.3, 2.76, 0, 7); cyl(g, 0, .9, 1.7, '#8a6a5c', .95, 1.2, .3, 6); }
+  if (kind === 1) for (let i = 0; i < 6; i++) tree(g, cos(i * 1.9) * 1.2, sin(i * 1.9) * 1.1, 2.2 + i % 3 * .6, i % 2 ? '#5f8a57' : '#769c62').position.y = .4;
+  if (kind === 2) { cyl(g, .22, .34, 2.6, '#ffffff', 0, 1.7, 0, 12); cyl(g, .28, .31, .5, '#c8403d', 0, 1.5, 0, 12); cyl(g, .24, .27, .4, '#c8403d', 0, 2.4, 0, 12); cyl(g, .2, .2, .3, '#f2b632', 0, 3.1, 0, 10, .8); cyl(g, 0, .34, .35, '#3a1416', 0, 3.4, 0, 10); tree(g, 1.1, .4, 2).position.y = .4; }
+  if (kind === 3) { [[2.4,.95],[1.95,.75],[1.5,.55],[1.05,.4],[.65,.3]].reduce((y, [w, h], i) => { box(g, w, h, w * .62, ['#d98a5c', '#f2b632', '#e2827a', '#f2b632', '#c8403d'][i], 0, y + h / 2, 0); return y + h; }, .5); for (const k of [-.2, 0, .2]) cyl(g, 0, .07, .3, '#f2b632', k, 3.6, 0, 6); box(g, .45, .7, .05, '#3a1416', 0, .85, .75); } // temple gopuram
+  quiet(g); return g; };
+isle(-62, 27, 1.5, 1); isle(-38, 38, 2.4, 0); isle(-16, 30, 1.25, 3); isle(9, 42, 2.6, 0); isle(24, 27, 1.15, 2); isle(47, 36, 1.9, 1); isle(68, 29, 1.6, 0); isle(-85, 34, 1.7, 3); isle(92, 34, 1.5, 2);
+const cloud = (deg, r, y, s, v) => { const g = group(far); g.scale.setScalar(s); for (const [x, h, q] of [[0,0,.8],[.95,.25,1.05],[2,.05,.85],[1.4,-.15,.8],[-.7,-.15,.5],[2.75,-.15,.5]]) ball(g, .8, cloudMat, x, h, 0).scale.setScalar(q); quiet(g); movers.push(t => { const [x, z] = spotAt(((deg + t * v + 110) % 220 + 220) % 220 - 110, r); g.position.set(x, y + sin(t * .3 + deg) * .15, z); g.rotation.y = -(deg + t * v) / 57.3; }); };
+const cloudMat = new T.MeshStandardMaterial({color:'#ffffff', roughness:1, emissive:'#ffffff', emissiveIntensity:.18});
+[[-70,26,6,1,.7],[-45,34,9,1.5,.5],[-24,24,5.2,.8,.9],[-5,38,8.5,1.7,.4],[14,27,6.4,.9,.8],[34,35,9.5,1.5,.5],[55,25,5.6,1,.8],[80,33,8,1.4,.6],[-95,36,8.5,1.6,.45],[100,28,6,1,.7]].forEach(c => cloud(...c));
+for (let f = 0; f < 3; f++) { const flock = group(far), birds = []; for (let i = 0; i < 7; i++) { const b = group(flock, (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .55, sin(i) * .12, Math.ceil(i / 2) * .5), w = [-1, 1].map(k => { const h = group(b); box(h, .38, .025, .13, birdMat(), k * .19, 0, 0); return h; }); birds.push(w); } quiet(flock);
+  movers.push(t => { const d = ((t * (5 + f) + f * 80) % 200) - 100, [x, z] = spotAt(d, 15 + f * 5); flock.position.set(x, 3.6 + f * 1.3 + sin(t * .6 + f) * .4, z); flock.rotation.y = -d / 57.3 - PI / 2; birds.forEach((w, i) => { const a = sin(t * 7 + i) * .55; w[0].rotation.z = -a; w[1].rotation.z = a; }); }); }
+function birdMat() { return mats.bird ??= new T.MeshStandardMaterial({color:'#2a2326', roughness:1}); }
+for (let i = 0; i < 4; i++) { const g = group(far), s = .9 + i % 2 * .35, tri = new T.Shape(); tri.moveTo(0, 0); tri.lineTo(0, 1.7); tri.lineTo(.95, 0); g.scale.setScalar(s); box(g, 1.3, .24, .42, '#8a4b35', 0, .12, 0); cyl(g, .025, .025, 1.95, '#3a1416', -.08, 1.1, 0, 6); put(g, new T.ExtrudeGeometry(tri, {depth:.02, bevelEnabled:false}), ['#ffffff', '#f2b632', '#e2827a', '#ffffff'][i], 0, .35, 0); quiet(g);
+  movers.push(t => { const v = i % 2 ? 1 : -1, d = (((i * 47 + t * v * 1.5) + 90) % 180 + 180) % 180 - 90, [x, z] = spotAt(d, 17 + i * 2.6); g.position.set(x, sin(t * 1.3 + i) * .07, z); g.rotation.set(sin(t + i) * .05, -d / 57.3 + (v > 0 ? 0 : PI), sin(t * 1.1 + i) * .07); }); }
+for (let i = 0; i < 3; i++) { const g = group(far), c = ['#c8403d', '#5f93b3', '#f2b632'][i]; ball(g, .9, c, 0, 1.3, 0).scale.y = 1.15; for (let k = 0; k < 4; k++) { const q = put(g, G('bb', () => new T.TorusGeometry(.905, .05, 5, 32)), '#ffffff', 0, 1.3, 0); q.rotation.y = k * PI / 4; q.scale.y = 1.15; } box(g, .36, .28, .36, '#8a5a3f', 0, -.15, 0); quiet(g); const d0 = [-52, 30, -12][i], rr = [21, 24, 33][i]; movers.push(t => { const [x, z] = spotAt(d0 + sin(t * .08 + i) * 7, rr); g.position.set(x, 4.4 + i * 1.3 + sin(t * .5 + i * 2) * .4, z); }); }
+{ const w = group(far), b = ball(w, 1, '#3f5c73', 0, 0, 0); b.scale.set(1.7, .8, .8); const bl = ball(w, .95, '#e7eef2', .1, -.16, 0); bl.scale.set(1.55, .7, .74); const tail = group(w, -1.6, .1, 0); for (const k of [-1, 1]) { const f = box(tail, .55, .07, .55, '#3f5c73', -.3, .1, k * .3); f.rotation.y = k * .6; } quiet(w);
+  const jets = [0, 1, 2, 3, 4, 5].map(() => { const d = ball(w, .09, '#e7f4fa', 0, 0, 0, .4); d.castShadow = false; return d; });
+  movers.push(t => { const n = floor(t / 9), k = (t / 9 % 1) * 2.4, [x, z] = spotAt([-30, 26, -8, 44, -50][n % 5], 17.5); w.visible = k < 1; w.position.set(x - 2.4 + k * 4.8, -1.5 + sin(k * PI) * 2.7, z); w.rotation.z = cos(k * PI) * .8; tail.rotation.z = sin(t * 5) * .3; jets.forEach((d, i) => { const q = (t * 1.6 + i / 6) % 1; d.position.set(.7 + (i % 2 ? 1 : -1) * q * .4, .8 + sin(q * PI) * 1.1, 0); d.visible = k > .25 && k < .8; }); }); }
+const foam = Object.values(tiles).map(t => { const s = hexShape(R * 1.09); s.holes.push(new T.Path(hexShape(R * .97).getPoints())); const m = new T.Mesh(new T.ShapeGeometry(s).rotateX(-PI / 2), new T.MeshBasicMaterial({color:'#ffffff', transparent:true, opacity:.4, depthWrite:false})); m.position.copy(t.home); scene.add(m); return m; });
+/* drifting petals by day, fireflies by night */
+const N = 90, motes = new T.InstancedMesh(new T.OctahedronGeometry(.045), new T.MeshStandardMaterial({color:'#ffffff', emissive:'#ffffff', emissiveIntensity:.5}), N), mSeed = [...Array(N)].map(() => [rnd() * 14 - 7, rnd() * 7, rnd() * 14 - 7, rnd() * 9]), dummy = new T.Object3D(); motes.frustumCulled = false; scene.add(motes);
+const air = { // sea, high sky, sun, petals
+  island:['#7fb3c7', '#8fc3dc', '#fff3da', '#ffffff'], synapse:['#40191e', '#100406', '#ff8a6b', '#f2b632'], bus:['#cf948a', '#f29f86', '#fff0cf', '#ffffff'], ship:['#6aa2bf', '#6db0d6', '#fff6dc', '#ffffff'], agents:['#bf9c9a', '#b79ec6', '#fff0dc', '#a63f3e'], night:['#1c1a33', '#05040d', '#15111f', '#ffd98a'],
+  office:['#bb8a80', '#e8977d', '#fff0cf', '#ffffff'], stage:['#40191e', '#100406', '#ff8a6b', '#e2827a'], campus:['#86b8b4', '#7fbcd8', '#fff6dc', '#f0b9b1'], dance:['#b4504a', '#7c2430', '#ffd08a', '#f2b632'], travel:['#4f9cc2', '#5aa9da', '#fff6dc', '#ffffff'], finale:['#7fb3c7', '#f0a08a', '#fff0cf', '#f0b9b1'] };
+for (const k in air) air[k] = air[k].map(c => new T.Color(c));
+const backdrop = (A, B, f, az, light, wideShot, dt) => {
+  const P = air[A.id], Q = air[B.id], dark = max(0, min(1, (1 - light) * 1.7)); sway.value = clock;
+  seaMat.color.copy(P[0]).lerp(Q[0], f); sea.position.set(focus.x, -.86, focus.z); const u = dome.material.uniforms; u.lo.value.copy(bg); u.hi.value.copy(P[1]).lerp(Q[1], f); u.sunC.value.copy(P[2]).lerp(Q[2], f);
+  const sa = az + PI + .1; u.dir.value.set(sin(sa) * .99, .1, cos(sa) * .99).normalize(); dome.position.copy(cam.position); starField.position.copy(cam.position); starMat.opacity = dark; starField.visible = dark > .02;
+  far.position.set(focus.x, -.82, focus.z); far.rotation.y = az; movers.forEach(m => m(clock + 40));
+  cloudMat.color.setScalar(1).lerp(bg, dark * .75); cloudMat.emissiveIntensity = .18 * (1 - dark);
+  const c = clock / 5 % 1 * 6; comet.visible = dark > .4 && c < 1; comet.position.set(-14 + c * 26, 17 - c * 6, -52); comet.rotation.z = -.23; comet.material.opacity = sin(min(1, c) * PI);
+  for (const o of far.children) if (o !== comet && o.getWorldPosition(tmp).distanceTo(cam.position) < 9) o.scale.setScalar(.001); else if (o !== comet) o.scale.setScalar(o.userData.s ??= o.scale.x);
+  foam.forEach((m, i) => { m.position.y = -.74 + sin(clock * 1.4 + i) * .02; m.scale.setScalar(1 + (sin(clock * 1.4 + i) + 1) * .018); m.material.opacity = .42 - dark * .25; });
+  motes.material.color.copy(P[3]).lerp(Q[3], f); motes.material.emissive.copy(motes.material.color); motes.material.emissiveIntensity = .35 + dark * 1.6; const S = 1 + wideShot * 1.4;
+  mSeed.forEach(([x, y, z, o], i) => { const yy = dark > .4 ? y + sin(clock * .7 + o) * .5 : ((y - clock * .35 + o) % 7 + 7) % 7; dummy.position.set(focus.x + (x + sin(clock * .4 + o) * .8) * S, yy * S - .5, focus.z + (z + cos(clock * .3 + o) * .8) * S); dummy.rotation.set(clock + o, clock * .8 + o, 0); dummy.scale.set(1, dark > .4 ? 1 : .35, 1).multiplyScalar(dark > .4 ? .5 + abs(sin(clock * 1.5 + o)) * .7 : 1.15); dummy.updateMatrix(); motes.setMatrixAt(i, dummy.matrix); }); motes.instanceMatrix.needsUpdate = true;
+};
+
 /* coins */
 const coinGeo = hexGeo(.24, .09, .025); coinGeo.rotateX(PI / 2).rotateZ(PI / 6).center();
 const gold = new T.MeshStandardMaterial({color:'#f2b632', roughness:.35, metalness:0, emissive:'#f0a010', emissiveIntensity:.55});
 for (const t of Object.values(tiles)) if (t.seat) { const [p, ...at] = t.seat; t.coin = new T.Mesh(coinGeo, gold); t.coin.castShadow = true; t.coin.position.set(...at); t.coin.y0 = at[1]; p.add(t.coin); t.coin.visible = !has(t.id); }
-const bits = []; const bitGeo = new T.OctahedronGeometry(.06), tmp = new T.Vector3();
+const bits = []; const bitGeo = new T.OctahedronGeometry(.06);
 const burst = (at, n, geo = bitGeo, m = gold, size = 1) => { for (let i = 0; i < (calm ? 0 : n); i++) { const b = new T.Mesh(geo, m); b.position.copy(at); b.scale.setScalar(size); b.v = new T.Vector3((rnd() - .5) * 5, 2 + rnd() * 4, (rnd() - .5) * 5); b.life = 1.4 + rnd() * .8; scene.add(b); bits.push(b); } };
 
 /* camera stops: [tile, angle, height angle, distance, background, light] */
-const view = { island:[null, .5, .62, 24.5, '#f1e4e0', 1], synapse:['synapse', .35, .3, 9.4, '#2a1013', .5], bus:['bus', .5, .5, 8.6, '#f0d3cb', 1], ship:['ship', -.5, .42, 8.6, '#c9dde8', 1], agents:['agents', .3, .58, 8.4, '#eadbd6', 1],
-  night:['night', .25, .32, 8.8, '#15111f', .3], office:['office', .55, .3, 9.2, '#e3cfc8', 1], stage:['stage', .15, .34, 8.6, '#2a1013', .55], campus:['campus', -.3, .32, 9.4, '#dce6e3', 1], dance:['dance', .2, .3, 8.6, '#d98a80', 1], travel:['travel', .45, .36, 9.6, '#bcd8e8', 1], finale:[null, .35, .6, 25, '#f3ddd5', 1] };
+const view = { island:[null, .5, .46, 24.5, '#f1e4e0', 1], synapse:['synapse', .35, .2, 9.4, '#2a1013', .5], bus:['bus', .5, .33, 8.6, '#f0d3cb', 1], ship:['ship', -.5, .27, 8.6, '#c9dde8', 1], agents:['agents', .3, .36, 8.4, '#eadbd6', 1],
+  night:['night', .25, .2, 8.8, '#15111f', .3], office:['office', .55, .2, 9.2, '#e3cfc8', 1], stage:['stage', .15, .23, 8.6, '#2a1013', .55], campus:['campus', -.3, .21, 9.4, '#dce6e3', 1], dance:['dance', .2, .2, 8.6, '#d98a80', 1], travel:['travel', .45, .22, 9.6, '#bcd8e8', 1], finale:[null, .35, .44, 25, '#f3ddd5', 1] };
 const plan = stops.map(s => ({el:s, id:s.dataset.stop, v:view[s.dataset.stop], c:new T.Color(view[s.dataset.stop][4])}));
-let W = 1, H = 1, wide = true;
-const size = () => { W = stage.clientWidth; H = stage.clientHeight; wide = innerWidth > 820; renderer.setPixelRatio(min(devicePixelRatio, wide ? 1.75 : 1.5)); renderer.setSize(W, H, false); };
+let W = 1, H = 1, wide = true, slow = 0, seenFrames = 0, quality = 1;
+const size = () => { W = stage.clientWidth; H = stage.clientHeight; wide = innerWidth > 820; renderer.setPixelRatio(max(.75, min(devicePixelRatio, wide ? 1.75 : 1.5) * quality)); renderer.setSize(W, H, false); };
 const sizeWatch = new ResizeObserver(size); sizeWatch.observe(stage); size();
 
 /* where are we on the page? returns 3.4 for "40% of the way from stop 3 to stop 4" */
@@ -212,33 +266,35 @@ const frame = (dt) => {
   const i = max(0, min(plan.length - 2, floor(at))), f = at - i, A = plan[i], B = plan[i + 1], near = plan[Math.round(at)];
   const mix = (p, q) => p + (q - p) * f, spot = (v, o) => v[0] ? o.copy(tiles[v[0]].home).setY(.95) : o.set(0, .2, 0);
   focus.lerpVectors(spot(A.v, a), spot(B.v, b), f);
-  bg.copy(A.c).lerp(B.c, f); scene.background.copy(bg); scene.fog.color.copy(bg);
+  bg.copy(A.c).lerp(B.c, f); scene.fog.color.copy(bg);
   const both = A.v[0] && B.v[0], base = mix(A.v[3], B.v[3]) + (both ? sin(f * PI) * 5 : 0), region = (wide ? W * mix(A.id === 'finale' ? .64 : .54, B.id === 'finale' ? .64 : .54) : W) / H, dist = base * max(wide ? 1 : 1.14, 1.12 / region), light = mix(A.v[5], B.v[5]);
   sky.intensity = 1.55 * light; sun.intensity = 2.3 * light; const wideShot = max(A.v[0] ? 0 : 1 - f, B.v[0] ? 0 : f);
-  scene.fog.near = dist + 2.5 + wideShot * 8; scene.fog.far = dist + 11 + wideShot * 40;
+  scene.fog.near = dist + 7; scene.fog.far = dist + 50;
   if (!down) { yaw += vyaw; vyaw *= .93; if (!wideShot || goal !== at) { yaw *= 1 - min(1, dt * .9); pitch *= 1 - min(1, dt * .9); } }
   sx += (mx - sx) * min(1, dt * 4); sy += (my - sy) * min(1, dt * 4);
   const az = mix(A.v[1], B.v[1]) + yaw + (calm ? 0 : -sx * .16 + wideShot * clock * .07 % TAU), el = max(.12, min(1.3, mix(A.v[2], B.v[2]) + pitch + (calm ? 0 : sy * .07)));
   cam.position.set(focus.x + sin(az) * cos(el) * dist, focus.y + sin(el) * dist, focus.z + cos(az) * cos(el) * dist);
-  cam.aspect = W / H; cam.lookAt(look.copy(focus)); const off = wide ? mix(A.id === 'finale' ? .185 : .23, B.id === 'finale' ? .185 : .23) : 0; cam.setViewOffset(W, H, -off * W, wide ? 0 : -.03 * H, W, H); cam.updateProjectionMatrix();
-  sun.target.position.copy(focus); sun.position.copy(focus).add(a.set(-6, 12, 7)); const sc = 5 + wideShot * 7, c = sun.shadow.camera; if (abs(c.right - sc) > .01) { c.left = c.bottom = -sc; c.right = c.top = sc; c.near = 1; c.far = 34; c.updateProjectionMatrix(); }
+  cam.aspect = W / H; cam.lookAt(look.copy(focus)); const off = wide ? mix(A.id === 'finale' ? .185 : .23, B.id === 'finale' ? .185 : .23) : 0; cam.setViewOffset(W, H, -off * W, wide ? -.1 * H * (1 - wideShot) - .05 * H * wideShot : -.07 * H, W, H); cam.updateProjectionMatrix();
+  sun.target.position.copy(focus); sun.position.copy(focus).add(a.set(-6, 12, 7)); const sc = 5 + wideShot * 7, c = sun.shadow.camera; if (abs(c.right - sc) > .01) { c.left = c.bottom = -sc; c.right = c.top = sc; c.near = 1; c.far = 40; c.updateProjectionMatrix(); }
   for (const t of Object.values(tiles)) {
     const mine = max(0, 1 - abs(at - plan.findIndex(p => p.v[0] === t.id))), k = mine * mine * (3 - 2 * mine);
     t.poke *= Math.exp(-dt * 2.2); const enter = calm ? 1 : max(0, min(1, (at * 2.2 + (goal > .02 || startT > .1 ? startT * 1.1 : 0)) - t.drop * .8)), e = 1 - (1 - enter) ** 3;
-    t.g.position.y = (k ? k * .35 : 0) - (1 - wideShot) * (1 - k) * 1.05 - (1 - e) * 5 + sin(t.poke * 12) * t.poke * .16; const s0 = min(1, max(0, (max(wideShot, k) - .3) / .6)), pop = s0 >= 1 ? 1 : 1 + 2.7 * (s0 - 1) ** 3 + 1.7 * (s0 - 1) ** 2; t.set.visible = pop > .01; t.set.scale.setScalar(max(.001, pop * (.25 + .75 * e)));
+    t.g.position.y = k * .15 - (1 - wideShot) * (1 - k) * .4 - (1 - e) * 5 + sin(t.poke * 12) * t.poke * .16; const s0 = min(1, max(0, (max(wideShot, k) - .3) / .6)), pop = s0 >= 1 ? 1 : 1 + 2.7 * (s0 - 1) ** 3 + 1.7 * (s0 - 1) ** 2; t.set.visible = pop > .01; t.set.scale.setScalar(max(.001, pop * (.25 + .75 * e)));
     if (k > .01 || wideShot > .01) { const d = calm ? 0 : dt * (1 + t.poke * 3); t.t += d; t.tick(t.t, d, t.poke); }
     if (t.coin) { t.coin.rotation.y = clock * 2.2; t.coin.position.y = t.coin.y0 + sin(clock * 2.4) * .05; }
   }
   for (let n = bits.length - 1; n >= 0; n--) { const p = bits[n]; p.life -= dt; p.v.y -= 7 * dt; p.position.addScaledVector(p.v, dt); p.rotation.x += dt * 6; p.rotation.y += dt * 5; if (p.life < .4) p.scale.multiplyScalar(.9); if (p.life <= 0) { scene.remove(p); bits.splice(n, 1); } }
-  renderer.render(scene, cam);
+  backdrop(A, B, f, mix(A.v[1], B.v[1]), light, wideShot, dt); renderer.render(scene, cam);
   const t = near.v[0] && abs(at - Math.round(at)) < .12 && !state().hide && !has(near.id) ? tiles[near.id] : null; active = t ? near.id : null;
   if (t) { t.coin.getWorldPosition(tmp).project(cam); coin.style.transform = `translate(${((tmp.x + 1) / 2 * W).toFixed(1)}px,${((1 - tmp.y) / 2 * H).toFixed(1)}px)`; }
   coin.classList.toggle('on', !!t); if (at > (wide ? 3 : .4)) tip.classList.add('off');
 };
 let on = false, startT = 0, raf = 0;
-const loop = now => { raf = 0; const dt = max(0, min(.05, (now - last) / 1000)); last = now; startT += dt; frame(dt); if (on && !calm && !document.hidden) raf = requestAnimationFrame(loop); };
+/* slow device: draw fewer pixels rather than fewer frames */
+const pace = dt => { if (dt <= 0 || dt > .2) return; slow += dt; if (++seenFrames < 45) return; if (slow / seenFrames > 1 / 38 && quality > .5) { quality -= .2; size(); } slow = seenFrames = 0; };
+const loop = now => { raf = 0; const dt = max(0, min(.25, (now - last) / 1000)); last = now; startT += dt; frame(dt); pace(dt); if (on && !calm && !document.hidden) raf = requestAnimationFrame(loop); };
 const wake = () => { if (!raf && on) raf = requestAnimationFrame(loop); };
-const seen = new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) { last = performance.now(); wake(); } }, {rootMargin:'100px'}); seen.observe(stage);
+const seen = new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) { last = performance.now(); wake(); } }, {rootMargin:'0px'}); seen.observe(stage);
 document.addEventListener('visibilitychange', () => { last = performance.now(); wake(); });
 addEventListener('scroll', wake, {passive:true}); addEventListener('resize', wake);
 frame(.016);
