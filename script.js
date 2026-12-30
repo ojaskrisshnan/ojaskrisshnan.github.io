@@ -102,7 +102,7 @@ draw();
 
 /* ---------- 3D island ---------- */
 try {
-  const {build} = await import('./island.js');
+  const {build} = await import('./island.js?v=2');
   world = await build({canvas:$('#view'), stage:$('#stage'), coin:$('#coin'), tip:$('#tip'), stops:$$('[data-stop]'), calm, state:() => state, has, collect});
 } catch (err) {
   console.warn('3D island unavailable, showing the plain page.', err);

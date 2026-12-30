@@ -209,7 +209,7 @@ coin.onclick = () => { if (active) collect(active); };
 
 const frame = (dt) => {
   clock += dt; const goal = where(); at += (goal - at) * (calm ? 1 : 1 - Math.exp(-dt * 5)); if (abs(goal - at) < .0005) at = goal;
-  const i = min(plan.length - 2, floor(at)), f = at - i, A = plan[i], B = plan[i + 1], near = plan[Math.round(at)];
+  const i = max(0, min(plan.length - 2, floor(at))), f = at - i, A = plan[i], B = plan[i + 1], near = plan[Math.round(at)];
   const mix = (p, q) => p + (q - p) * f, spot = (v, o) => v[0] ? o.copy(tiles[v[0]].home).setY(.95) : o.set(0, .2, 0);
   focus.lerpVectors(spot(A.v, a), spot(B.v, b), f);
   bg.copy(A.c).lerp(B.c, f); scene.background.copy(bg); scene.fog.color.copy(bg);
@@ -236,7 +236,7 @@ const frame = (dt) => {
   coin.classList.toggle('on', !!t); if (at > (wide ? 3 : .4)) tip.classList.add('off');
 };
 let on = false, startT = 0, raf = 0;
-const loop = now => { raf = 0; const dt = min(.05, (now - last) / 1000 || .016); last = now; startT += dt; frame(dt); if (on && !calm && !document.hidden) raf = requestAnimationFrame(loop); };
+const loop = now => { raf = 0; const dt = max(0, min(.05, (now - last) / 1000)); last = now; startT += dt; frame(dt); if (on && !calm && !document.hidden) raf = requestAnimationFrame(loop); };
 const wake = () => { if (!raf && on) raf = requestAnimationFrame(loop); };
 const seen = new IntersectionObserver(e => { on = e[0].isIntersecting; if (on) { last = performance.now(); wake(); } }, {rootMargin:'100px'}); seen.observe(stage);
 document.addEventListener('visibilitychange', () => { last = performance.now(); wake(); });
