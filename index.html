@@ -3,264 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The case of Ojas</title>
-<meta name="claude:search" content="Personal portfolio website of Ojaskrisshnan Sridharan, a computer science student and developer, styled like a yellow detective paperback. Visitors read about projects, internships, skills, hobbies and a life wish list while collecting nine hidden clues, then answer a final question on an evidence board to win.">
-<meta name="description" content="Ojaskrisshnan Sridharan: computer science student in Chennai building AI agents and full-stack apps. Find nine clues and close the case.">
-<meta name="theme-color" content="#fac421">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fac421'/%3E%3Ccircle cx='14' cy='14' r='7' fill='%23b9e0f4' stroke='%23d92332' stroke-width='4'/%3E%3Cpath d='M19 19l8 8' stroke='%23211033' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Ojaskrisshnan Sridharan</title>
+<meta name="claude:search" content="Personal portfolio website of Ojaskrisshnan Sridharan, a computer science student and developer in Chennai. It covers projects, internships, leadership, skills, Tamil kadi jokes, games and a wish list, in brick red and white. Visitors can collect six hexagon tiles hidden on the page and finish an island to win.">
+<meta name="description" content="Computer science student at College of Engineering Guindy, Chennai. Builds AI agents and full-stack apps, and leads the IEEE Computer Society at CEG.">
+<meta property="og:title" content="Ojaskrisshnan Sridharan">
+<meta property="og:description" content="Computer science student in Chennai, building AI agents and full-stack apps.">
+<meta property="og:image" content="https://ojaskrisshnan.github.io/share.jpg">
+<meta property="og:url" content="https://ojaskrisshnan.github.io/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 1l13 7.5v15L16 31 3 23.500V8.500z' fill='%23a63f3e'/%3E%3Cpath d='M16 23s-7-4.200-7-8.700c0-4 5-5 7-1.600 2-3.400 7-2.400 7 1.600 0 4.500-7 8.700-7 8.700z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,600;0,800;1,500&family=Dela+Gothic+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Clue drawings, reused by the page, the tracker and the evidence board -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<defs>
-<symbol id="i-lens" viewBox="0 0 64 64"><path d="M40 40l16 16" stroke="#211033" stroke-width="11" stroke-linecap="round"/><path d="M42 42l13 13" stroke="#d92332" stroke-width="5" stroke-linecap="round"/><circle cx="26" cy="26" r="19" fill="#b9e0f4" stroke="#211033" stroke-width="4"/><path d="M15 25a11 11 0 0 1 10-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></symbol>
-<symbol id="i-note" viewBox="0 0 64 64"><g stroke="#211033" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 8h36v48H12z" fill="#fff"/><path d="M12 8h9v48h-9z" fill="#d92332"/><path d="M27 20h14M27 29h14M27 38h8"/><path d="M58 22L42 46l-6 5 1-8 16-24z" fill="#fac421"/></g></symbol>
-<symbol id="i-ticket" viewBox="0 0 64 64"><g stroke="#211033" stroke-width="3" stroke-linejoin="round"><path d="M5 19h54v9a5 5 0 0 0 0 9v9H5v-9a5 5 0 0 0 0-9z" fill="#fac421"/><path d="M44 20v26" stroke-dasharray="3 5"/><path d="M14 27h22v9H14z" fill="#fff"/><circle cx="19" cy="38" r="3" fill="#211033"/><circle cx="31" cy="38" r="3" fill="#211033"/></g></symbol>
-<symbol id="i-badge" viewBox="0 0 64 64"><g stroke="#211033" stroke-width="3" stroke-linejoin="round"><path d="M22 2l10 18L42 2" fill="none" stroke="#d92332" stroke-width="5"/><rect x="14" y="19" width="36" height="41" rx="4" fill="#fff"/><circle cx="32" cy="34" r="6" fill="#fac421"/><path d="M21 52c1-13 21-13 22 0z" fill="#b9e0f4"/></g></symbol>
-<symbol id="i-esc" viewBox="0 0 64 64"><g stroke="#211033" stroke-width="3" stroke-linejoin="round"><rect x="5" y="9" width="54" height="49" rx="8" fill="#a5121f"/><rect x="5" y="6" width="54" height="42" rx="8" fill="#d92332"/></g><text x="32" y="34" text-anchor="middle" font-family="Albert Sans,sans-serif" font-weight="800" font-size="18" fill="#fff">Esc</text></symbol>
-<symbol id="i-phones" viewBox="0 0 64 64"><g stroke="#211033" stroke-width="3" stroke-linejoin="round"><path d="M12 40V32a20 20 0 0 1 40 0v8" fill="none" stroke-width="9"/><path d="M12 40V32a20 20 0 0 1 40 0v8" fill="none" stroke="#fac421" stroke-width="4"/><rect x="5" y="35" width="15" height="22" rx="6" fill="#d92332"/><rect x="44" y="35" width="15" height="22" rx="6" fill="#d92332"/></g></symbol>
-<symbol id="i-camera" viewBox="0 0 64 64"><g stroke="#211033" stroke-width="3" stroke-linejoin="round"><path d="M20 18l5-8h14l5 8z" fill="#fff"/><rect x="4" y="17" width="56" height="37" rx="5" fill="#fac421"/><circle cx="32" cy="35" r="13" fill="#fff"/><circle cx="32" cy="35" r="7" fill="#b9e0f4"/><path d="M50 24h4" stroke-linecap="round"/></g></symbol>
-<symbol id="i-passport" viewBox="0 0 64 64"><g stroke="#211033" stroke-width="3" stroke-linejoin="round"><rect x="12" y="5" width="40" height="54" rx="5" fill="#23568f"/><circle cx="32" cy="27" r="11" fill="none" stroke="#fac421"/><path d="M21 27h22M32 16c-7 7-7 15 0 22M32 16c7 7 7 15 0 22" fill="none" stroke="#fac421" stroke-width="2.5"/><path d="M22 48h20" stroke="#fac421" stroke-linecap="round"/></g></symbol>
-<symbol id="i-watch" viewBox="0 0 64 64"><g stroke="#211033" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M22 3h20l3 18H19zM19 43h26l-3 18H22z" fill="#8a4b2a"/><circle cx="32" cy="32" r="18" fill="#fac421"/><circle cx="32" cy="32" r="12" fill="#fff"/><path d="M32 25v7l5 3" fill="none"/></g></symbol>
-</defs>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-learn"><path d="M12 6C9 4 5 4 2.500 5v13.500C5 17.500 9 17.500 12 19.500c3-2 7-2 9.500-1V5C19 4 15 4 12 6zM12 6v13.500"/></g>
+<g id="i-build"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M13.500 4l-3 16"/></g>
+<g id="i-lead"><path d="M5 22V3M5 4h14l-3.500 4.500L19 13H5"/></g>
+<g id="i-laugh"><circle cx="12" cy="12" r="9.500"/><path d="M7 13.500c1 5 9 5 10 0zM8.500 8.500v1M15.500 8.500v1"/></g>
+<g id="i-play"><rect x="3" y="3" width="18" height="18" rx="3.500"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01" stroke-width="3"/></g>
+<g id="i-travel"><circle cx="12" cy="12" r="9.500"/><path d="M16 8l-2.500 5.500L8 16l2.500-5.500z"/></g>
+<g id="i-heart"><path d="M12 20.500S3 15 3 9c0-5.500 7-6.500 9-2 2-4.500 9-3.500 9 2 0 6-9 11.500-9 11.500z"/></g>
+</defs></svg>
 
-<header class="hero" id="top">
+<header id="top">
   <nav aria-label="Main">
-    <a href="#top" class="me">Ojaskrisshnan Sridharan</a>
-    <a href="#work">Work</a><a href="#path">Experience</a><a href="#offduty">Off duty</a><a href="#wishes">Wish list</a><a href="#contact">Contact</a>
+    <a href="#work">Work</a><a href="#experience">Experience</a><a href="#outside">Outside work</a><a href="#wishes">Wish list</a><a href="#contact">Contact</a>
   </nav>
-  <div class="cover">
-    <div class="title">
-      <h1>The case of Ojas</h1>
-      <p class="lead">I'm Ojaskrisshnan Sridharan, a computer science student at College of Engineering Guindy in Chennai. I build AI agents and full-stack apps, and I make the best dad jokes you'll ever groan at.</p>
-      <p class="go"><a class="btn" href="#work">See my work</a><a class="btn plain" href="#contact">Get in touch</a></p>
-      <p class="brief">There are nine clues hidden on this page. Collect them all as you read, then close the case at the end. The first one is right here
-        <button class="clue inline" data-clue="lens"></button></p>
-    </div>
-    <div class="portrait">
-      <div class="ring"></div>
-      <svg class="threads" viewBox="0 0 600 640" preserveAspectRatio="none" aria-hidden="true"><path d="M88 88L510 178L92 514"/></svg>
-      <div class="bust"><img src="ojas.webp" width="794" height="794" alt="Ojas, smiling, in a black suit and black shirt"></div>
-      <p class="pin p1">President, IEEE Computer Society, CEG</p>
-      <p class="pin p2">Built AI agents at Ramco Systems</p>
-      <p class="pin p3">Probably the worst dancer you'll meet</p>
-    </div>
+  <div class="intro">
+    <h1>Ojaskrisshnan Sridharan</h1>
+    <p class="lead">I'm a final-year computer science student at College of Engineering Guindy, Chennai. I build AI agents and full-stack apps, and I lead the IEEE Computer Society on campus.</p>
+    <p class="acts"><a class="btn" href="#work">See my work</a><a class="btn line" href="#contact">Get in touch</a></p>
+    <p class="note">There's a small game here too. Six tiles are hidden down the page. Find them all to finish the island at the end.</p>
   </div>
+  <img src="ojas.webp" width="573" height="738" alt="Ojas in sunglasses and a white shirt, making a heart with his hands in front of a red brick wall">
 </header>
 
 <main>
-<section class="about ink" id="about">
+<section class="about">
   <div class="wrap">
-    <p class="big">I like working out how one thing connects to another. It's why I enjoy detective stories, why I explain everything with an analogy, and why I ended up in software.</p>
-    <div class="side">
-      <p>My one rule is to learn something new every day. Some days that's row locking in PostgreSQL. Some days it's that I still can't dance.</p>
-      <button class="clue" data-clue="note"></button>
-    </div>
+    <p class="big">I understand things by connecting them. Give me a new idea and I'll look for what it's like, and that's usually how I end up explaining it too.</p>
+    <div><p>I try to learn something new every day. It doesn't have to be useful, though it often turns out to be later.</p><button class="tile" data-tile="learn"></button></div>
   </div>
 </section>
 
-<section class="work" id="work">
+<section id="work">
   <div class="wrap">
-    <h2>Things I've built</h2>
-
-    <article class="lead-case">
-      <svg id="graph" viewBox="0 0 560 420" role="img" aria-label="A concept graph: topics joined by lines, with one weak topic circled in red"></svg>
+    <h2>Selected work</h2>
+    <article class="feature">
+      <img src="synapse.webp" width="1280" height="800" loading="lazy" alt="Synapse screen design showing a graph of connected study topics, with Photosynthesis selected">
       <div>
         <h3>Synapse</h3>
-        <p class="when">Adaptive learning platform, September 2026</p>
-        <p>Teachers upload class notes and Synapse turns them into tests. It works out what each student knows, maps it as a graph of linked concepts, and picks the next question based on what they haven't mastered.</p>
-        <p>The backend is asynchronous and safe under load. It uses PostgreSQL row locking, and I tested it with Pytest and simulations of hundreds of students.</p>
-        <p class="like">It's a detective for your syllabus. It keeps asking questions until it finds the topic that's been getting away with it.</p>
-        <p class="tech">React, TypeScript, FastAPI, PostgreSQL</p>
-        <a class="btn" href="https://github.com/ojaskrisshnan/Synapse">View Synapse on GitHub</a>
+        <p class="meta">Adaptive learning platform, September 2026</p>
+        <p>Teachers upload class notes and Synapse turns them into tests. It works out what each student knows, maps it as a graph of linked concepts, and chooses the next question from what they haven't mastered.</p>
+        <p>The backend is asynchronous and uses PostgreSQL row locking to stay correct under load. I tested it with Pytest and simulations of hundreds of students.</p>
+        <p class="like">Think of a good tutor who remembers exactly where you got stuck last week.</p>
+        <p class="meta">React, TypeScript, FastAPI, PostgreSQL</p>
+        <a class="btn line" href="https://github.com/ojaskrisshnan/Synapse">Synapse on GitHub</a>
       </div>
     </article>
 
-    <div class="pair">
+    <div class="projects">
       <article>
-        <div class="art">
-        <svg viewBox="0 0 520 260" role="img" aria-label="A bus with each passenger outlined by a detection box">
-          <rect width="520" height="260" fill="#b9e0f4"/><path d="M0 214h520v46H0z" fill="#211033"/><path d="M20 238h60M130 238h60M240 238h60M350 238h60M460 238h60" stroke="#fac421" stroke-width="5"/>
-          <rect x="60" y="52" width="400" height="158" rx="16" fill="#d92332" stroke="#211033" stroke-width="5"/>
-          <g fill="#fff" stroke="#211033" stroke-width="4"><rect x="80" y="74" width="292" height="66"/><rect x="390" y="74" width="54" height="122"/></g>
-          <path d="M417 74v122" stroke="#211033" stroke-width="4"/><path d="M62 164h326" stroke="#fac421" stroke-width="8"/>
-          <g fill="#211033"><circle cx="108" cy="104" r="11"/><path d="M90 138c0-26 36-26 36 0z"/><circle cx="160" cy="100" r="11"/><path d="M142 138c0-28 36-28 36 0z"/><circle cx="212" cy="106" r="11"/><path d="M194 138c0-24 36-24 36 0z"/><circle cx="330" cy="102" r="11"/><path d="M312 138c0-27 36-27 36 0z"/></g>
-          <g fill="none" stroke="#d92332" stroke-width="3"><path d="M88 88h40v49H88zM140 84h40v53h-40zM192 90h40v47h-40zM310 86h40v51h-40z"/></g>
-          <g fill="#211033" stroke="#fff" stroke-width="6"><circle cx="140" cy="212" r="23"/><circle cx="350" cy="212" r="23"/></g>
-        </svg>
-        <button class="clue" data-clue="ticket" style="right:10px;bottom:-22px"></button>
-        </div>
         <h3>Bus Crowd Classification</h3>
-        <p class="when">Transit decision support, March 2026</p>
-        <p>Reads bus CCTV footage with YOLOv8, counts the passengers, rates the crowd as low, medium or high, and suggests a better bus on a live map.</p>
-        <p class="like">It's the friend already at the stop who texts you whether it's worth running.</p>
-        <p class="tech">Python, Flask, React, YOLOv8</p>
-        <a class="btn" href="https://github.com/ojaskrisshnan/Crowd-_Classification_System">View the bus project on GitHub</a>
+        <p class="meta">Transit decision support, March 2026</p>
+        <p>Reads bus CCTV footage with YOLOv8, counts passengers, rates the crowd as low, medium or high, and suggests a better bus on a live map.</p>
+        <p class="like">Like a friend at the stop texting you whether it's worth running.</p>
+        <p class="meta">Python, Flask, React, YOLOv8</p>
+        <a href="https://github.com/ojaskrisshnan/Crowd-_Classification_System">Bus project on GitHub</a>
       </article>
       <article>
-        <div class="art">
-        <svg viewBox="0 0 520 260" role="img" aria-label="A cargo ship following a dashed trade route between two ports">
-          <rect width="520" height="260" fill="#23568f"/>
-          <path d="M0 0h150c10 40-30 50-20 84s-40 40-60 76-50 30-70 40z" fill="#fac421"/><path d="M520 260H350c0-30 40-40 44-70s50-30 60-66 40-34 66-44z" fill="#fac421"/>
-          <path d="M104 96C190 40 330 60 424 176" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="12 11"/>
-          <g fill="#d92332" stroke="#211033" stroke-width="4"><circle cx="104" cy="96" r="11"/><circle cx="424" cy="176" r="11"/></g>
-          <g stroke="#211033" stroke-width="4" stroke-linejoin="round"><path d="M196 162h134l-20 34H214z" fill="#fff"/><path d="M214 138h26v24h-26z" fill="#d92332"/><path d="M240 138h26v24h-26z" fill="#fac421"/><path d="M240 114h26v24h-26z" fill="#b9e0f4"/><path d="M266 138h26v24h-26z" fill="#d92332"/><path d="M300 126h18v36h-18z" fill="#fff"/></g>
-          <path d="M170 212q14-10 28 0t28 0 28 0 28 0 28 0 28 0" fill="none" stroke="#b9e0f4" stroke-width="4"/>
-        </svg>
-        </div>
         <h3>Global Tradewise Estimator</h3>
-        <p class="when">Built for Walmart Sparkathon, June 2025</p>
-        <p>Estimates the cost of shipping goods across borders. You can fill it in by voice, and it weighs geo-risk, carbon footprint and the best route.</p>
-        <p class="like">It's a taxi meter for cargo, except you see the fare before you get in.</p>
-        <p class="tech">React, Material UI, Node.js, Express.js, MongoDB</p>
-        <a class="btn" href="https://github.com/ojaskrisshnan/Tradewise_Estimator">View Tradewise on GitHub</a>
+        <p class="meta">Built for Walmart Sparkathon, June 2025</p>
+        <p>Estimates the cost of shipping goods across borders. It takes voice input and weighs geo-risk, carbon footprint and the best route.</p>
+        <p class="like">Like a taxi meter for cargo, except you see the fare before you get in.</p>
+        <p class="meta">React, Material UI, Node.js, Express.js, MongoDB</p>
+        <a href="https://github.com/ojaskrisshnan/Tradewise_Estimator">Tradewise on GitHub</a>
+      </article>
+      <article>
+        <h3>PMPilot</h3>
+        <p class="meta">Multi-agent project management</p>
+        <p>17 AI agents take a software project from requirements to tests, and pause for a human to approve the big decisions.</p>
+        <p class="like">Like a full project team in which nobody is late to stand-up.</p>
+        <p class="meta">React, TypeScript, FastAPI</p>
+        <a href="https://github.com/ojaskrisshnan/PM_Pilot_Multi_Agent">PMPilot on GitHub</a>
+        <button class="tile" data-tile="build"></button>
       </article>
     </div>
 
-    <h3 class="more">More from my GitHub</h3>
-    <ul class="others">
-      <li><a href="https://github.com/ojaskrisshnan/PM_Pilot_Multi_Agent">PMPilot</a><span>17 AI agents that take a software project from requirements to tests, pausing for a human to approve the big decisions.</span></li>
-      <li><a href="https://github.com/ojaskrisshnan/zippto-night-owl">Zippto Night Owl</a><span>A data investigation into whether late-night deliveries make money. They lose ₹21.52 an order.</span></li>
-      <li><a href="https://github.com/ojaskrisshnan/Colorvista">ColorVista</a><span>A Flutter app that shows new paint and wallpaper on your own walls before you buy any.</span></li>
+    <article class="feature flip">
+      <div>
+        <h3>Zippto Night Owl</h3>
+        <p class="meta">Data case study</p>
+        <p>Do late-night deliveries make money? I cleaned the order data, worked out the cost of each order and measured the effect of free delivery.</p>
+        <p>They don't. Each night order loses ₹21.52, so I recommended ending free night delivery and pausing nights in Gurugram and Hyderabad.</p>
+        <p class="meta">Python, SQL, Streamlit</p>
+        <a class="btn line" href="https://github.com/ojaskrisshnan/zippto-night-owl">Night Owl on GitHub</a>
+      </div>
+      <figure><figcaption>Where the money goes on one night order</figcaption><div id="fall"></div></figure>
+    </article>
+  </div>
+</section>
+
+<section class="mist" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <ul class="rows">
+      <li><p class="meta">June to July 2026</p><div><h3>Project Intern, Ramco Systems</h3><p>Built AI agents that turn UIDL specifications into React applications, mapping components, layouts and events to the Nebula component library. I also built testing agents and tuned the prompts to make the generated UI more accurate.</p></div></li>
+      <li><p class="meta">June to July 2025</p><div><h3>Software Development Intern, Veract.io</h3><p>Developed a full-stack project management application with MongoDB, Express.js, React and Node.js.</p></div></li>
+      <li><p class="meta">January 2026 to now</p><div><h3>President, IEEE Computer Society, CEG</h3><p>I lead technical initiatives and student engagement, coordinate the teams that run our events, and represent the chapter on campus.</p></div><button class="tile" data-tile="lead"></button></li>
+      <li><p class="meta">June 2025 to June 2026</p><div><h3>Vice President, Literary Club of Anna University</h3><p>Reworked the club's activities to involve more members, and organised large literary events, competitions and workshops.</p></div></li>
     </ul>
+    <div class="facts">
+      <div><h3>Education</h3><p><strong>College of Engineering Guindy, Anna University</strong><br>B.E. Computer Science and Engineering, 2023 to 2027. CGPA 8.00.</p><p><strong>Padma Seshadri Bala Bhavan</strong><br>Senior Secondary School, Chennai, 2008 to 2023.</p></div>
+      <div><h3>Recognition</h3><p><strong>Walmart Sparkathon</strong><br>Selected</p><p><strong>Agentation, CEG Alumni and DCSE</strong><br>Finalist</p><p><strong>Startify Startup Innovation Program</strong><br>Pre-finalist</p></div>
+      <div><h3>Skills</h3><dl>
+        <dt>Programming</dt><dd>C++, Python, Java, SQL</dd>
+        <dt>Web</dt><dd>React, Node.js, Express.js, FastAPI, HTML, CSS</dd>
+        <dt>Data</dt><dd>MongoDB, MySQL</dd>
+        <dt>AI</dt><dd>Machine learning, computer vision, YOLOv8, agentic AI, prompt engineering</dd>
+        <dt>Tools</dt><dd>Git, GitHub Copilot, Antigravity, Google AI Studio</dd>
+        <dt>Languages</dt><dd>Tamil, English</dd></dl></div>
+    </div>
   </div>
 </section>
 
-<section class="path sky" id="path">
+<section class="deep" id="outside">
   <div class="wrap">
-    <h2>Where I've been</h2>
-    <div class="log">
-      <div class="col">
-        <h3>Work</h3>
-        <article><p class="when">June to July 2026</p><h4>Project Intern, Ramco Systems</h4>
-          <p>Built AI agents that turn UIDL specifications into working React applications, mapping components, layouts and events to the Nebula library. I also made testing agents and tuned the prompts so the generated UI was more accurate and checked itself.</p></article>
-        <article><p class="when">June to July 2025</p><h4>Software Development Intern, Veract.io</h4>
-          <p>Developed a full-stack project management application with MongoDB, Express.js, React and Node.js.</p></article>
-        <h3>Education</h3>
-        <article class="fishy"><p class="when">2023 to 2027</p><h4>B.E. Computer Science and Engineering</h4>
-          <p>College of Engineering Guindy, Anna University. CGPA 8.00.</p>
-          <button id="herring" aria-label="Pick up the red fish"><svg viewBox="0 0 90 48" aria-hidden="true"><path d="M62 24L86 6v36z" fill="#a5121f" stroke="#211033" stroke-width="3" stroke-linejoin="round"/><path d="M4 25C18 2 50 2 68 24 50 46 18 46 4 25z" fill="#d92332" stroke="#211033" stroke-width="3"/><circle cx="20" cy="20" r="4" fill="#fff" stroke="#211033" stroke-width="2"/><path d="M33 13c6 7 6 16 0 23M45 14c5 6 5 14 0 20" fill="none" stroke="#211033" stroke-width="2.5"/></svg></button></article>
-        <article><p class="when">2008 to 2023</p><h4>Padma Seshadri Bala Bhavan</h4><p>Senior Secondary School, Chennai. Fifteen years in one school, so I'm loyal at least.</p></article>
+    <h2>Outside work</h2>
+    <div class="life">
+      <div class="kadi">
+        <h3>Kadi jokes</h3>
+        <p>Tamil's answer to the dad joke. I make the best ones, and by best I mean worst.</p>
+        <blockquote><p class="say" id="setup"></p><div id="answer" aria-live="polite"></div></blockquote>
+        <p class="acts"><button class="btn" id="reveal">Show my reply</button><button class="btn line" id="next">Next joke</button></p>
+        <button class="tile" data-tile="laugh"></button>
       </div>
-      <div class="col">
-        <h3>Leading people</h3>
-        <article><p class="when">January 2026 to now</p><h4>President, IEEE Computer Society, CEG</h4>
-          <p>I lead the chapter's technical initiatives, bring students in, coordinate the teams that run our events, and represent the chapter at the institution.</p>
-          <button class="clue" data-clue="badge"></button></article>
-        <article><p class="when">June 2025 to June 2026</p><h4>Vice President, Literary Club of Anna University</h4>
-          <p>Reworked the club's activities to get members more involved, and organised large literary events, competitions and workshops.</p></article>
-        <h3>Recognition</h3>
-        <article><h4>Walmart Sparkathon</h4><p>Selected.</p></article>
-        <article><h4>Agentation, CEG Alumni and DCSE</h4><p>Finalist.</p></article>
-        <article><h4>Startify Startup Innovation Program</h4><p>Pre-finalist.</p></article>
+      <div class="hobbies">
+        <div><h3>Finding things out</h3><p>Films, news, real life: if there's something to figure out, I'm in. I once caught someone I know quietly stealing, just by paying attention.</p></div>
+        <div><h3>Games</h3><p>I love Roblox. On a table, it's board games, and especially Catan. Yes, I'll trade you a sheep.</p><button class="tile" data-tile="play"></button></div>
+        <div><h3>Photography and video editing</h3><p>I like catching a moment, then finding the cut that makes it work.</p></div>
+        <div><h3>Music, and a bit of dancing</h3><p>The music is good. I'm probably the worst dancer you'll meet.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="kit" id="toolkit">
-  <div class="wrap">
-    <div><h2>What I work with</h2>
-    <p>I also speak English and Tamil, which helps when a pun needs a second attempt.</p></div>
-    <div class="board-keys" id="keys"></div>
-  </div>
-</section>
-
-<section class="off ink" id="offduty">
-  <div class="wrap">
-    <h2>Off duty</h2>
-    <div class="rooms">
-      <div class="jokes">
-        <h3>Dad jokes, on demand</h3>
-        <p id="joke" aria-live="polite">I used to hate facial hair, but then it grew on me.</p>
-        <button class="btn" id="tell">Tell me another</button>
-      </div>
-      <div class="dance">
-        <svg id="dancer" viewBox="0 0 200 220" role="img" aria-label="A stick figure in a suit, dancing badly">
-          <ellipse cx="100" cy="206" rx="70" ry="9" fill="#a88400"/>
-          <g class="body" stroke="#211033" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
-            <g class="legs"><path class="l1" d="M100 130L78 166 84 202"/><path class="l2" d="M100 130l24 34-8 38"/></g>
-            <path class="a1" d="M100 82L66 98 48 70"/><path class="a2" d="M100 82l36 12 14-34"/>
-            <path d="M100 74v56" stroke-width="22"/><path d="M100 80v16" stroke="#d92332" stroke-width="6"/>
-            <circle cx="100" cy="44" r="21" fill="#fff" stroke-width="5"/><path d="M80 38c4-24 38-24 41 0-12-8-28-10-41 0z" fill="#211033" stroke-width="3"/><path d="M91 51q9 9 18 0" stroke-width="4"/><path d="M92 43h.1M108 43h.1" stroke-width="5"/>
-          </g>
-        </svg>
-        <div><h3>Music, and some dancing</h3><p>I always have something playing. The dancing happens whether or not it should.</p><button class="btn" id="move">Make him dance</button></div>
-        <button class="clue" data-clue="phones"></button>
-      </div>
-      <div class="photo">
-        <div class="finder"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A camera viewfinder framing a lighthouse at sunset over the sea">
-          <rect width="400" height="220" fill="#f58a3c"/><circle cx="250" cy="128" r="46" fill="#fac421"/><path d="M0 130h400v90H0z" fill="#23568f"/><path d="M212 146h76M224 160h52M236 174h28" stroke="#fac421" stroke-width="5" stroke-linecap="round"/>
-          <path d="M0 158q60-26 150 6l16 56H0z" fill="#211033"/><path d="M84 62h26l9 92H75z" fill="#fff"/><path d="M81 90h32l2 20H79zM77 130h40l2 22H75z" fill="#d92332"/><path d="M82 42h30v20H82z" fill="#fac421"/><path d="M78 42l19-16 19 16z" fill="#d92332"/>
-          <g fill="none" stroke="#fff" stroke-width="4"><path d="M24 50V24h26M350 24h26v26M376 170v26h-26M50 196H24v-26"/></g></svg>
-          <button class="clue" data-clue="camera"></button></div>
-        <h3>Photography and video editing</h3><p>I like catching a moment, then spending far too long deciding where to cut it.</p>
-      </div>
-      <div class="sleuth"><svg viewBox="0 0 330 130" aria-hidden="true"><g fill="#211033"><g transform="translate(24 96) rotate(70)"><ellipse rx="9" ry="15"/><ellipse cy="23" rx="7" ry="7"/></g><g transform="translate(70 62) rotate(74)"><ellipse rx="9" ry="15"/><ellipse cy="23" rx="7" ry="7"/></g><g transform="translate(112 92) rotate(82)"><ellipse rx="9" ry="15"/><ellipse cy="23" rx="7" ry="7"/></g><g transform="translate(158 56) rotate(86)"><ellipse rx="9" ry="15"/><ellipse cy="23" rx="7" ry="7"/></g><g transform="translate(200 84) rotate(92)"><ellipse rx="9" ry="15"/><ellipse cy="23" rx="7" ry="7"/></g></g><path d="M284 88l34 34" stroke="#211033" stroke-width="15" stroke-linecap="round"/><circle cx="254" cy="58" r="42" fill="#fff" stroke="#211033" stroke-width="7"/><g fill="#d92332" transform="translate(254 50) rotate(96) scale(1.35)"><ellipse rx="9" ry="15"/><ellipse cy="23" rx="7" ry="7"/></g></svg><h3>Detective stories</h3><p>I listen to anything with a mystery in it. Debugging is the same hobby: something went wrong, nobody saw anything, and the culprit is usually me.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="wishes" id="wishes">
-  <div class="wrap">
-    <div class="want">
-      <h2>What I want most is to be happy in life</h2>
-      <p>Everything else on the list is a way of getting there. Nothing's ticked off yet, so ask me again in ten years.</p>
-    </div>
+<section id="wishes">
+  <div class="wrap wish">
+    <div><h2>What I want most is to be happy in life</h2><p class="lead">The rest of the list is how I plan to get there.</p></div>
     <ul>
-      <li><h3>Travel across the world</h3><p>As many places as I can, and not in a hurry.</p><button class="clue" data-clue="passport"></button></li>
-      <li><h3>Eat my way through it</h3><p>Every good variety of food I can find on the way.</p></li>
-      <li><h3>Build a big circle</h3><p>Lots of friends, lots of groups, and family around for all of it.</p></li>
-      <li><h3>Live well and collect something</h3><p>Cars or watches. Watches need less parking.</p></li>
+      <li><h3>Travel across the world</h3><p>And try every good variety of food on the way.</p><button class="tile" data-tile="travel"></button></li>
+      <li><h3>Build a big circle</h3><p>Friends, family and a lot of groups in between.</p></li>
+      <li><h3>Live well</h3><p>And start a collection, either cars or watches.</p></li>
       <li><h3>Help a lot of people</h3><p>Maybe through an NGO of my own one day.</p></li>
     </ul>
   </div>
-  <div class="scene">
-    <svg viewBox="0 0 1400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <path d="M0 230l130-120 90 76 120-136 190 180z" fill="#a5121f"/><path d="M340 50l-38 43 24 10 18-14 20 16 18-8z" fill="#fff"/>
-      <path d="M560 236l110-150 110 150z" fill="#f58a3c"/><path d="M670 86l110 150h-70z" fill="#a5121f"/><path d="M750 236l64-88 64 88z" fill="#fac421"/>
-      <path d="M960 236c22-40 34-110 38-196h8c4 86 16 156 38 196h-22q-20-46-40 0z" fill="#211033"/><path d="M978 170h48M988 116h28" stroke="#d92332" stroke-width="5"/>
-      <g fill="#fac421"><path d="M1130 236l22-150h76l22 150z"/><path d="M1150 86q40-46 80 0z"/></g><path d="M1144 200h92M1149 168h82M1154 138h72M1158 110h64" stroke="#a5121f" stroke-width="6"/><path d="M1178 236v-26q12-14 24 0v26z" fill="#211033"/>
-      <path d="M0 230h1400v70H0z" fill="#211033"/><path d="M0 266h1400" stroke="#fac421" stroke-width="5" stroke-dasharray="46 34"/>
-      <g stroke="#211033" stroke-width="4" stroke-linejoin="round"><path d="M430 244v-22l34-8 30-26h66l34 28 36 8v20z" fill="#b9e0f4"/><path d="M480 212l20-18h24v18zM532 194h24l22 18h-46z" fill="#fff"/></g><g fill="#211033" stroke="#fff" stroke-width="5"><circle cx="472" cy="246" r="15"/><circle cx="590" cy="246" r="15"/></g>
-    </svg>
-    <button class="clue" data-clue="watch"></button>
-  </div>
 </section>
 
-<section class="evidence" id="board">
-  <div class="wrap">
-    <h2 id="board-title">The evidence board</h2>
-    <p id="board-text">Every clue you find gets pinned here. Find all nine to unlock the last question.</p>
-    <div class="cork" id="cork"><svg class="back" aria-hidden="true"></svg><ol id="notes"></ol><svg class="front" aria-hidden="true"></svg></div>
-    <div id="verdict" tabindex="-1"></div>
+<section class="brick" id="island">
+  <div class="wrap isle">
+    <div id="hexes"></div>
+    <div id="panel" tabindex="-1" aria-live="polite"></div>
   </div>
 </section>
 </main>
 
-<footer class="ink" id="contact">
+<footer id="contact">
   <div class="wrap">
-    <div><h2>Come say hello</h2><p>I'm happy to talk about internships, projects, a good mystery or a bad joke.</p></div>
+    <div><h2>Get in touch</h2><p>For internships, projects, or a game of Catan.</p></div>
     <ul>
-      <li><a href="mailto:ojaskrisshnan@gmail.com">ojaskrisshnan@gmail.com</a> <button class="btn small" id="copymail">Copy email</button></li>
+      <li><a href="mailto:ojaskrisshnan@gmail.com">ojaskrisshnan@gmail.com</a><button class="btn line small" id="copymail">Copy email</button></li>
       <li><a href="https://www.linkedin.com/in/ojaskrisshnan-sridharan-996801240/">LinkedIn</a></li>
       <li><a href="https://github.com/ojaskrisshnan">GitHub</a></li>
-      <li><button class="text" id="showgame" hidden>Show the clue tracker</button></li>
+      <li><button class="text" id="show" hidden>Show the tile game</button></li>
     </ul>
   </div>
 </footer>
 
-<aside class="tracker" id="tracker" aria-label="Clue tracker">
-  <strong id="count">0 of 9 clues</strong>
-  <ul id="slots" aria-hidden="true"></ul>
-  <button class="btn small" id="hint">Give me a hint</button>
-  <button class="text" id="hidegame">Hide</button>
+<aside id="tracker" aria-label="Tile game">
+  <div id="mini" aria-hidden="true"></div><span id="count"></span>
+  <button class="text" id="hint"></button><button class="text" id="hide">Hide</button>
 </aside>
 <div id="toast" role="status"></div>
 <script src="script.js"></script>
